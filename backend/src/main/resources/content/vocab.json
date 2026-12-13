@@ -1,0 +1,1954 @@
+[
+ {
+  "id": "u1-01",
+  "unit": "u1",
+  "ko": "안녕하세요",
+  "en": "hello (polite)",
+  "exKo": "안녕하세요, 만나서 반가워요.",
+  "exEn": "Hello, nice to meet you."
+ },
+ {
+  "id": "u1-02",
+  "unit": "u1",
+  "ko": "안녕히 가세요",
+  "en": "goodbye (to someone leaving)",
+  "exKo": "안녕히 가세요, 내일 봐요.",
+  "exEn": "Goodbye, see you tomorrow."
+ },
+ {
+  "id": "u1-03",
+  "unit": "u1",
+  "ko": "안녕히 계세요",
+  "en": "goodbye (said when you leave)",
+  "exKo": "선생님, 안녕히 계세요.",
+  "exEn": "Goodbye, teacher. (as I leave)"
+ },
+ {
+  "id": "u1-04",
+  "unit": "u1",
+  "ko": "감사합니다",
+  "en": "thank you (formal)",
+  "exKo": "도와주셔서 감사합니다.",
+  "exEn": "Thank you for helping me."
+ },
+ {
+  "id": "u1-05",
+  "unit": "u1",
+  "ko": "고마워요",
+  "en": "thanks (polite)",
+  "exKo": "선물 고마워요!",
+  "exEn": "Thanks for the gift!"
+ },
+ {
+  "id": "u1-06",
+  "unit": "u1",
+  "ko": "죄송합니다",
+  "en": "I'm sorry (formal)",
+  "exKo": "늦어서 죄송합니다.",
+  "exEn": "I'm sorry I'm late."
+ },
+ {
+  "id": "u1-07",
+  "unit": "u1",
+  "ko": "미안해요",
+  "en": "sorry (polite)",
+  "exKo": "정말 미안해요.",
+  "exEn": "I'm really sorry."
+ },
+ {
+  "id": "u1-08",
+  "unit": "u1",
+  "ko": "네",
+  "en": "yes",
+  "exKo": "네, 맞아요.",
+  "exEn": "Yes, that's right."
+ },
+ {
+  "id": "u1-09",
+  "unit": "u1",
+  "ko": "아니요",
+  "en": "no",
+  "exKo": "아니요, 괜찮아요.",
+  "exEn": "No, it's okay."
+ },
+ {
+  "id": "u1-10",
+  "unit": "u1",
+  "ko": "괜찮아요",
+  "en": "it's okay / I'm fine",
+  "exKo": "저는 괜찮아요.",
+  "exEn": "I'm fine."
+ },
+ {
+  "id": "u1-11",
+  "unit": "u1",
+  "ko": "저",
+  "en": "I / me (humble)",
+  "exKo": "저는 학생이에요.",
+  "exEn": "I am a student."
+ },
+ {
+  "id": "u1-12",
+  "unit": "u1",
+  "ko": "이름",
+  "en": "name",
+  "exKo": "이름이 뭐예요?",
+  "exEn": "What is your name?"
+ },
+ {
+  "id": "u1-13",
+  "unit": "u1",
+  "ko": "사람",
+  "en": "person",
+  "exKo": "저는 미국 사람이에요.",
+  "exEn": "I'm American (an American person)."
+ },
+ {
+  "id": "u1-14",
+  "unit": "u1",
+  "ko": "학생",
+  "en": "student",
+  "exKo": "저는 대학생이에요.",
+  "exEn": "I'm a university student."
+ },
+ {
+  "id": "u1-15",
+  "unit": "u1",
+  "ko": "선생님",
+  "en": "teacher",
+  "exKo": "선생님은 친절해요.",
+  "exEn": "The teacher is kind."
+ },
+ {
+  "id": "u1-16",
+  "unit": "u1",
+  "ko": "친구",
+  "en": "friend",
+  "exKo": "제 친구는 한국 사람이에요.",
+  "exEn": "My friend is Korean."
+ },
+ {
+  "id": "u1-17",
+  "unit": "u1",
+  "ko": "한국",
+  "en": "Korea",
+  "exKo": "한국에 가고 싶어요.",
+  "exEn": "I want to go to Korea."
+ },
+ {
+  "id": "u1-18",
+  "unit": "u1",
+  "ko": "한국어",
+  "en": "Korean (language)",
+  "exKo": "한국어를 공부해요.",
+  "exEn": "I study Korean."
+ },
+ {
+  "id": "u1-19",
+  "unit": "u1",
+  "ko": "영어",
+  "en": "English (language)",
+  "exKo": "영어를 할 수 있어요?",
+  "exEn": "Can you speak English?"
+ },
+ {
+  "id": "u1-20",
+  "unit": "u1",
+  "ko": "미국",
+  "en": "USA",
+  "exKo": "미국에서 왔어요.",
+  "exEn": "I came from the US."
+ },
+ {
+  "id": "u1-21",
+  "unit": "u1",
+  "ko": "만나서 반가워요",
+  "en": "nice to meet you",
+  "exKo": "저는 지수예요. 만나서 반가워요.",
+  "exEn": "I'm Jisu. Nice to meet you."
+ },
+ {
+  "id": "u1-22",
+  "unit": "u1",
+  "ko": "잘 지냈어요?",
+  "en": "how have you been?",
+  "exKo": "오랜만이에요! 잘 지냈어요?",
+  "exEn": "Long time no see! How have you been?"
+ },
+ {
+  "id": "u1-23",
+  "unit": "u1",
+  "ko": "뭐",
+  "en": "what",
+  "exKo": "지금 뭐 해요?",
+  "exEn": "What are you doing now?"
+ },
+ {
+  "id": "u1-24",
+  "unit": "u1",
+  "ko": "누구",
+  "en": "who",
+  "exKo": "저 사람은 누구예요?",
+  "exEn": "Who is that person?"
+ },
+ {
+  "id": "u1-25",
+  "unit": "u1",
+  "ko": "이거",
+  "en": "this (thing)",
+  "exKo": "이거 뭐예요?",
+  "exEn": "What is this?"
+ },
+ {
+  "id": "u1-26",
+  "unit": "u1",
+  "ko": "그거",
+  "en": "that (near you)",
+  "exKo": "그거 제 가방이에요.",
+  "exEn": "That's my bag."
+ },
+ {
+  "id": "u1-27",
+  "unit": "u1",
+  "ko": "저거",
+  "en": "that (over there)",
+  "exKo": "저거 얼마예요?",
+  "exEn": "How much is that (over there)?"
+ },
+ {
+  "id": "u1-28",
+  "unit": "u1",
+  "ko": "여기",
+  "en": "here",
+  "exKo": "여기 앉으세요.",
+  "exEn": "Please sit here."
+ },
+ {
+  "id": "u1-29",
+  "unit": "u1",
+  "ko": "거기",
+  "en": "there",
+  "exKo": "거기 누구 있어요?",
+  "exEn": "Is anyone there?"
+ },
+ {
+  "id": "u1-30",
+  "unit": "u1",
+  "ko": "어디",
+  "en": "where",
+  "exKo": "화장실이 어디예요?",
+  "exEn": "Where is the bathroom?"
+ },
+ {
+  "id": "u2-01",
+  "unit": "u2",
+  "ko": "일",
+  "en": "one (Sino-Korean)",
+  "exKo": "일 층에 있어요.",
+  "exEn": "It's on the first floor."
+ },
+ {
+  "id": "u2-02",
+  "unit": "u2",
+  "ko": "이",
+  "en": "two (Sino-Korean)",
+  "exKo": "한국에서 이 년 살았어요.",
+  "exEn": "I lived in Korea for two years."
+ },
+ {
+  "id": "u2-03",
+  "unit": "u2",
+  "ko": "삼",
+  "en": "three (Sino-Korean)",
+  "exKo": "삼 월에 봄이 와요.",
+  "exEn": "Spring comes in March."
+ },
+ {
+  "id": "u2-04",
+  "unit": "u2",
+  "ko": "사",
+  "en": "four (Sino-Korean)",
+  "exKo": "사 층이에요.",
+  "exEn": "It's the fourth floor."
+ },
+ {
+  "id": "u2-05",
+  "unit": "u2",
+  "ko": "오",
+  "en": "five (Sino-Korean)",
+  "exKo": "오 분만 기다리세요.",
+  "exEn": "Please wait just five minutes."
+ },
+ {
+  "id": "u2-06",
+  "unit": "u2",
+  "ko": "육",
+  "en": "six (Sino-Korean)",
+  "exKo": "육 월은 더워요.",
+  "exEn": "June is hot."
+ },
+ {
+  "id": "u2-07",
+  "unit": "u2",
+  "ko": "칠",
+  "en": "seven (Sino-Korean)",
+  "exKo": "칠 번 출구로 나가세요.",
+  "exEn": "Go out exit 7."
+ },
+ {
+  "id": "u2-08",
+  "unit": "u2",
+  "ko": "팔",
+  "en": "eight (Sino-Korean)",
+  "exKo": "팔 월에 휴가가 있어요.",
+  "exEn": "I have vacation in August."
+ },
+ {
+  "id": "u2-09",
+  "unit": "u2",
+  "ko": "구",
+  "en": "nine (Sino-Korean)",
+  "exKo": "구 번 방이에요.",
+  "exEn": "It's room 9."
+ },
+ {
+  "id": "u2-10",
+  "unit": "u2",
+  "ko": "십",
+  "en": "ten (Sino-Korean)",
+  "exKo": "십 분 걸려요.",
+  "exEn": "It takes ten minutes."
+ },
+ {
+  "id": "u2-11",
+  "unit": "u2",
+  "ko": "백",
+  "en": "hundred",
+  "exKo": "백 원이에요.",
+  "exEn": "It's 100 won."
+ },
+ {
+  "id": "u2-12",
+  "unit": "u2",
+  "ko": "천",
+  "en": "thousand",
+  "exKo": "삼천 원이에요.",
+  "exEn": "It's 3,000 won."
+ },
+ {
+  "id": "u2-13",
+  "unit": "u2",
+  "ko": "만",
+  "en": "ten thousand",
+  "exKo": "만 원이에요.",
+  "exEn": "It's 10,000 won."
+ },
+ {
+  "id": "u2-14",
+  "unit": "u2",
+  "ko": "하나",
+  "en": "one (native)",
+  "exKo": "하나, 둘, 셋!",
+  "exEn": "One, two, three!"
+ },
+ {
+  "id": "u2-15",
+  "unit": "u2",
+  "ko": "둘",
+  "en": "two (native)",
+  "exKo": "커피 두 잔 주세요.",
+  "exEn": "Two coffees, please. (둘 → 두 before a counter)"
+ },
+ {
+  "id": "u2-16",
+  "unit": "u2",
+  "ko": "셋",
+  "en": "three (native)",
+  "exKo": "사과 세 개 주세요.",
+  "exEn": "Three apples, please. (셋 → 세)"
+ },
+ {
+  "id": "u2-17",
+  "unit": "u2",
+  "ko": "넷",
+  "en": "four (native)",
+  "exKo": "우리는 네 명이에요.",
+  "exEn": "There are four of us. (넷 → 네)"
+ },
+ {
+  "id": "u2-18",
+  "unit": "u2",
+  "ko": "다섯",
+  "en": "five (native)",
+  "exKo": "다섯 시에 만나요.",
+  "exEn": "Let's meet at five o'clock."
+ },
+ {
+  "id": "u2-19",
+  "unit": "u2",
+  "ko": "여섯",
+  "en": "six (native)",
+  "exKo": "여섯 개 있어요.",
+  "exEn": "There are six."
+ },
+ {
+  "id": "u2-20",
+  "unit": "u2",
+  "ko": "일곱",
+  "en": "seven (native)",
+  "exKo": "일곱 시에 일어나요.",
+  "exEn": "I get up at seven."
+ },
+ {
+  "id": "u2-21",
+  "unit": "u2",
+  "ko": "여덟",
+  "en": "eight (native)",
+  "exKo": "여덟 시에 출근해요.",
+  "exEn": "I go to work at eight."
+ },
+ {
+  "id": "u2-22",
+  "unit": "u2",
+  "ko": "아홉",
+  "en": "nine (native)",
+  "exKo": "아홉 시에 시작해요.",
+  "exEn": "It starts at nine."
+ },
+ {
+  "id": "u2-23",
+  "unit": "u2",
+  "ko": "열",
+  "en": "ten (native)",
+  "exKo": "열 개 주세요.",
+  "exEn": "Ten, please."
+ },
+ {
+  "id": "u2-24",
+  "unit": "u2",
+  "ko": "원",
+  "en": "won (currency)",
+  "exKo": "오천 원이에요.",
+  "exEn": "It's 5,000 won."
+ },
+ {
+  "id": "u2-25",
+  "unit": "u2",
+  "ko": "얼마예요?",
+  "en": "how much is it?",
+  "exKo": "이거 얼마예요?",
+  "exEn": "How much is this?"
+ },
+ {
+  "id": "u2-26",
+  "unit": "u2",
+  "ko": "주세요",
+  "en": "please give me",
+  "exKo": "물 좀 주세요.",
+  "exEn": "Some water, please."
+ },
+ {
+  "id": "u2-27",
+  "unit": "u2",
+  "ko": "개",
+  "en": "counter for things",
+  "exKo": "사과 두 개 주세요.",
+  "exEn": "Two apples, please."
+ },
+ {
+  "id": "u2-28",
+  "unit": "u2",
+  "ko": "명",
+  "en": "counter for people",
+  "exKo": "몇 명이에요? 세 명이에요.",
+  "exEn": "How many people? Three."
+ },
+ {
+  "id": "u2-29",
+  "unit": "u2",
+  "ko": "잔",
+  "en": "counter for cups/glasses",
+  "exKo": "커피 한 잔 주세요.",
+  "exEn": "One cup of coffee, please."
+ },
+ {
+  "id": "u2-30",
+  "unit": "u2",
+  "ko": "비싸요",
+  "en": "is expensive (비싸다)",
+  "exKo": "이 가방은 너무 비싸요.",
+  "exEn": "This bag is too expensive."
+ },
+ {
+  "id": "u2-31",
+  "unit": "u2",
+  "ko": "싸요",
+  "en": "is cheap (싸다)",
+  "exKo": "여기는 과일이 싸요.",
+  "exEn": "Fruit is cheap here."
+ },
+ {
+  "id": "u2-32",
+  "unit": "u2",
+  "ko": "사요",
+  "en": "buy (사다)",
+  "exKo": "옷을 사요.",
+  "exEn": "I buy clothes."
+ },
+ {
+  "id": "u2-33",
+  "unit": "u2",
+  "ko": "돈",
+  "en": "money",
+  "exKo": "돈이 없어요.",
+  "exEn": "I don't have money."
+ },
+ {
+  "id": "u2-34",
+  "unit": "u2",
+  "ko": "카드",
+  "en": "card",
+  "exKo": "카드로 계산해도 돼요?",
+  "exEn": "Can I pay by card?"
+ },
+ {
+  "id": "u2-35",
+  "unit": "u2",
+  "ko": "가게",
+  "en": "store, shop",
+  "exKo": "가게가 몇 시에 열어요?",
+  "exEn": "What time does the store open?"
+ },
+ {
+  "id": "u2-36",
+  "unit": "u2",
+  "ko": "옷",
+  "en": "clothes",
+  "exKo": "이 옷 예뻐요.",
+  "exEn": "These clothes are pretty."
+ },
+ {
+  "id": "u3-01",
+  "unit": "u3",
+  "ko": "커피",
+  "en": "coffee",
+  "exKo": "커피를 매일 마셔요.",
+  "exEn": "I drink coffee every day."
+ },
+ {
+  "id": "u3-02",
+  "unit": "u3",
+  "ko": "물",
+  "en": "water",
+  "exKo": "물 한 잔 주세요.",
+  "exEn": "A glass of water, please."
+ },
+ {
+  "id": "u3-03",
+  "unit": "u3",
+  "ko": "차",
+  "en": "tea (also: car)",
+  "exKo": "녹차를 좋아해요.",
+  "exEn": "I like green tea."
+ },
+ {
+  "id": "u3-04",
+  "unit": "u3",
+  "ko": "우유",
+  "en": "milk",
+  "exKo": "우유를 넣어 주세요.",
+  "exEn": "Please add milk."
+ },
+ {
+  "id": "u3-05",
+  "unit": "u3",
+  "ko": "밥",
+  "en": "cooked rice / meal",
+  "exKo": "밥 먹었어요?",
+  "exEn": "Have you eaten? (a common greeting)"
+ },
+ {
+  "id": "u3-06",
+  "unit": "u3",
+  "ko": "빵",
+  "en": "bread",
+  "exKo": "아침에 빵을 먹어요.",
+  "exEn": "I eat bread in the morning."
+ },
+ {
+  "id": "u3-07",
+  "unit": "u3",
+  "ko": "김치",
+  "en": "kimchi",
+  "exKo": "김치가 조금 매워요.",
+  "exEn": "The kimchi is a little spicy."
+ },
+ {
+  "id": "u3-08",
+  "unit": "u3",
+  "ko": "고기",
+  "en": "meat",
+  "exKo": "고기를 안 먹어요.",
+  "exEn": "I don't eat meat."
+ },
+ {
+  "id": "u3-09",
+  "unit": "u3",
+  "ko": "사과",
+  "en": "apple",
+  "exKo": "사과가 달아요.",
+  "exEn": "The apple is sweet."
+ },
+ {
+  "id": "u3-10",
+  "unit": "u3",
+  "ko": "음식",
+  "en": "food",
+  "exKo": "한국 음식을 좋아해요.",
+  "exEn": "I like Korean food."
+ },
+ {
+  "id": "u3-11",
+  "unit": "u3",
+  "ko": "맛있어요",
+  "en": "is delicious (맛있다)",
+  "exKo": "이 떡볶이 정말 맛있어요!",
+  "exEn": "This tteokbokki is really delicious!"
+ },
+ {
+  "id": "u3-12",
+  "unit": "u3",
+  "ko": "맛없어요",
+  "en": "tastes bad (맛없다)",
+  "exKo": "이 커피는 맛없어요.",
+  "exEn": "This coffee doesn't taste good."
+ },
+ {
+  "id": "u3-13",
+  "unit": "u3",
+  "ko": "먹어요",
+  "en": "eat (먹다)",
+  "exKo": "점심에 비빔밥을 먹어요.",
+  "exEn": "I eat bibimbap for lunch."
+ },
+ {
+  "id": "u3-14",
+  "unit": "u3",
+  "ko": "마셔요",
+  "en": "drink (마시다)",
+  "exKo": "주스를 마셔요.",
+  "exEn": "I drink juice."
+ },
+ {
+  "id": "u3-15",
+  "unit": "u3",
+  "ko": "메뉴",
+  "en": "menu",
+  "exKo": "메뉴 좀 보여 주세요.",
+  "exEn": "Please show me the menu."
+ },
+ {
+  "id": "u3-16",
+  "unit": "u3",
+  "ko": "식당",
+  "en": "restaurant",
+  "exKo": "이 식당은 유명해요.",
+  "exEn": "This restaurant is famous."
+ },
+ {
+  "id": "u3-17",
+  "unit": "u3",
+  "ko": "카페",
+  "en": "café",
+  "exKo": "카페에서 공부해요.",
+  "exEn": "I study at a café."
+ },
+ {
+  "id": "u3-18",
+  "unit": "u3",
+  "ko": "배고파요",
+  "en": "I'm hungry (배고프다)",
+  "exKo": "배고파요. 밥 먹어요!",
+  "exEn": "I'm hungry. Let's eat!"
+ },
+ {
+  "id": "u3-19",
+  "unit": "u3",
+  "ko": "배불러요",
+  "en": "I'm full (배부르다)",
+  "exKo": "너무 많이 먹었어요. 배불러요.",
+  "exEn": "I ate too much. I'm full."
+ },
+ {
+  "id": "u3-20",
+  "unit": "u3",
+  "ko": "매워요",
+  "en": "is spicy (맵다)",
+  "exKo": "이거 매워요?",
+  "exEn": "Is this spicy?"
+ },
+ {
+  "id": "u3-21",
+  "unit": "u3",
+  "ko": "달아요",
+  "en": "is sweet (달다)",
+  "exKo": "케이크가 너무 달아요.",
+  "exEn": "The cake is too sweet."
+ },
+ {
+  "id": "u3-22",
+  "unit": "u3",
+  "ko": "뜨거워요",
+  "en": "is hot (to the touch) (뜨겁다)",
+  "exKo": "조심하세요, 뜨거워요.",
+  "exEn": "Be careful, it's hot."
+ },
+ {
+  "id": "u3-23",
+  "unit": "u3",
+  "ko": "차가워요",
+  "en": "is cold (to the touch) (차갑다)",
+  "exKo": "물이 차가워요.",
+  "exEn": "The water is cold."
+ },
+ {
+  "id": "u3-24",
+  "unit": "u3",
+  "ko": "아이스",
+  "en": "iced",
+  "exKo": "아이스 아메리카노 한 잔 주세요.",
+  "exEn": "One iced americano, please."
+ },
+ {
+  "id": "u3-25",
+  "unit": "u3",
+  "ko": "따뜻한",
+  "en": "hot / warm (drink)",
+  "exKo": "따뜻한 라떼 주세요.",
+  "exEn": "A hot latte, please."
+ },
+ {
+  "id": "u3-26",
+  "unit": "u3",
+  "ko": "포장",
+  "en": "takeout (packaging)",
+  "exKo": "포장해 주세요.",
+  "exEn": "To go, please."
+ },
+ {
+  "id": "u3-27",
+  "unit": "u3",
+  "ko": "계산",
+  "en": "payment, the bill",
+  "exKo": "계산해 주세요.",
+  "exEn": "The bill, please."
+ },
+ {
+  "id": "u3-28",
+  "unit": "u3",
+  "ko": "숟가락",
+  "en": "spoon",
+  "exKo": "숟가락 하나 더 주세요.",
+  "exEn": "One more spoon, please."
+ },
+ {
+  "id": "u3-29",
+  "unit": "u3",
+  "ko": "젓가락",
+  "en": "chopsticks",
+  "exKo": "젓가락을 잘 써요.",
+  "exEn": "I use chopsticks well."
+ },
+ {
+  "id": "u4-01",
+  "unit": "u4",
+  "ko": "오늘",
+  "en": "today",
+  "exKo": "오늘 바빠요?",
+  "exEn": "Are you busy today?"
+ },
+ {
+  "id": "u4-02",
+  "unit": "u4",
+  "ko": "내일",
+  "en": "tomorrow",
+  "exKo": "내일 만나요.",
+  "exEn": "Let's meet tomorrow."
+ },
+ {
+  "id": "u4-03",
+  "unit": "u4",
+  "ko": "어제",
+  "en": "yesterday",
+  "exKo": "어제 영화를 봤어요.",
+  "exEn": "I watched a movie yesterday."
+ },
+ {
+  "id": "u4-04",
+  "unit": "u4",
+  "ko": "지금",
+  "en": "now",
+  "exKo": "지금 몇 시예요?",
+  "exEn": "What time is it now?"
+ },
+ {
+  "id": "u4-05",
+  "unit": "u4",
+  "ko": "아침",
+  "en": "morning / breakfast",
+  "exKo": "아침을 먹었어요?",
+  "exEn": "Did you eat breakfast?"
+ },
+ {
+  "id": "u4-06",
+  "unit": "u4",
+  "ko": "점심",
+  "en": "lunch / midday",
+  "exKo": "점심 같이 먹어요.",
+  "exEn": "Let's have lunch together."
+ },
+ {
+  "id": "u4-07",
+  "unit": "u4",
+  "ko": "저녁",
+  "en": "evening / dinner",
+  "exKo": "저녁에 운동해요.",
+  "exEn": "I exercise in the evening."
+ },
+ {
+  "id": "u4-08",
+  "unit": "u4",
+  "ko": "밤",
+  "en": "night",
+  "exKo": "밤에 늦게 자요.",
+  "exEn": "I go to bed late at night."
+ },
+ {
+  "id": "u4-09",
+  "unit": "u4",
+  "ko": "시",
+  "en": "o'clock (with native numbers)",
+  "exKo": "세 시에 만나요.",
+  "exEn": "Let's meet at three o'clock."
+ },
+ {
+  "id": "u4-10",
+  "unit": "u4",
+  "ko": "분",
+  "en": "minute (with Sino numbers)",
+  "exKo": "삼십 분 걸려요.",
+  "exEn": "It takes thirty minutes."
+ },
+ {
+  "id": "u4-11",
+  "unit": "u4",
+  "ko": "시간",
+  "en": "time / hour",
+  "exKo": "시간이 없어요.",
+  "exEn": "I don't have time."
+ },
+ {
+  "id": "u4-12",
+  "unit": "u4",
+  "ko": "일어나요",
+  "en": "get up, wake up (일어나다)",
+  "exKo": "일곱 시에 일어나요.",
+  "exEn": "I get up at seven."
+ },
+ {
+  "id": "u4-13",
+  "unit": "u4",
+  "ko": "자요",
+  "en": "sleep (자다)",
+  "exKo": "열한 시에 자요.",
+  "exEn": "I go to sleep at eleven."
+ },
+ {
+  "id": "u4-14",
+  "unit": "u4",
+  "ko": "가요",
+  "en": "go (가다)",
+  "exKo": "학교에 가요.",
+  "exEn": "I go to school."
+ },
+ {
+  "id": "u4-15",
+  "unit": "u4",
+  "ko": "와요",
+  "en": "come (오다)",
+  "exKo": "친구가 집에 와요.",
+  "exEn": "A friend comes to my house."
+ },
+ {
+  "id": "u4-16",
+  "unit": "u4",
+  "ko": "해요",
+  "en": "do (하다)",
+  "exKo": "숙제를 해요.",
+  "exEn": "I do homework."
+ },
+ {
+  "id": "u4-17",
+  "unit": "u4",
+  "ko": "공부해요",
+  "en": "study (공부하다)",
+  "exKo": "도서관에서 공부해요.",
+  "exEn": "I study at the library."
+ },
+ {
+  "id": "u4-18",
+  "unit": "u4",
+  "ko": "일해요",
+  "en": "work (일하다)",
+  "exKo": "회사에서 일해요.",
+  "exEn": "I work at a company."
+ },
+ {
+  "id": "u4-19",
+  "unit": "u4",
+  "ko": "운동해요",
+  "en": "exercise (운동하다)",
+  "exKo": "매일 운동해요.",
+  "exEn": "I exercise every day."
+ },
+ {
+  "id": "u4-20",
+  "unit": "u4",
+  "ko": "집",
+  "en": "house, home",
+  "exKo": "집에 가요.",
+  "exEn": "I'm going home."
+ },
+ {
+  "id": "u4-21",
+  "unit": "u4",
+  "ko": "학교",
+  "en": "school",
+  "exKo": "학교가 멀어요.",
+  "exEn": "School is far."
+ },
+ {
+  "id": "u4-22",
+  "unit": "u4",
+  "ko": "회사",
+  "en": "company, office",
+  "exKo": "회사에 가요.",
+  "exEn": "I go to the office."
+ },
+ {
+  "id": "u4-23",
+  "unit": "u4",
+  "ko": "매일",
+  "en": "every day",
+  "exKo": "매일 한국어를 공부해요.",
+  "exEn": "I study Korean every day."
+ },
+ {
+  "id": "u4-24",
+  "unit": "u4",
+  "ko": "주말",
+  "en": "weekend",
+  "exKo": "주말에 뭐 해요?",
+  "exEn": "What do you do on weekends?"
+ },
+ {
+  "id": "u4-25",
+  "unit": "u4",
+  "ko": "월요일",
+  "en": "Monday",
+  "exKo": "월요일은 바빠요.",
+  "exEn": "Mondays are busy."
+ },
+ {
+  "id": "u4-26",
+  "unit": "u4",
+  "ko": "화요일",
+  "en": "Tuesday",
+  "exKo": "화요일에 수업이 있어요.",
+  "exEn": "I have class on Tuesday."
+ },
+ {
+  "id": "u4-27",
+  "unit": "u4",
+  "ko": "수요일",
+  "en": "Wednesday",
+  "exKo": "수요일에 만나요.",
+  "exEn": "Let's meet on Wednesday."
+ },
+ {
+  "id": "u4-28",
+  "unit": "u4",
+  "ko": "목요일",
+  "en": "Thursday",
+  "exKo": "목요일에 시험이 있어요.",
+  "exEn": "I have an exam on Thursday."
+ },
+ {
+  "id": "u4-29",
+  "unit": "u4",
+  "ko": "금요일",
+  "en": "Friday",
+  "exKo": "금요일 밤이 좋아요.",
+  "exEn": "I like Friday nights."
+ },
+ {
+  "id": "u4-30",
+  "unit": "u4",
+  "ko": "토요일",
+  "en": "Saturday",
+  "exKo": "토요일에 쉬어요.",
+  "exEn": "I rest on Saturday."
+ },
+ {
+  "id": "u4-31",
+  "unit": "u4",
+  "ko": "일요일",
+  "en": "Sunday",
+  "exKo": "일요일에 늦잠을 자요.",
+  "exEn": "I sleep in on Sunday."
+ },
+ {
+  "id": "u5-01",
+  "unit": "u5",
+  "ko": "은행",
+  "en": "bank",
+  "exKo": "은행이 몇 시에 닫아요?",
+  "exEn": "What time does the bank close?"
+ },
+ {
+  "id": "u5-02",
+  "unit": "u5",
+  "ko": "병원",
+  "en": "hospital, clinic",
+  "exKo": "병원에 가야 해요.",
+  "exEn": "I have to go to the hospital."
+ },
+ {
+  "id": "u5-03",
+  "unit": "u5",
+  "ko": "약국",
+  "en": "pharmacy",
+  "exKo": "약국이 어디에 있어요?",
+  "exEn": "Where is the pharmacy?"
+ },
+ {
+  "id": "u5-04",
+  "unit": "u5",
+  "ko": "편의점",
+  "en": "convenience store",
+  "exKo": "편의점에서 물을 사요.",
+  "exEn": "I buy water at the convenience store."
+ },
+ {
+  "id": "u5-05",
+  "unit": "u5",
+  "ko": "지하철",
+  "en": "subway",
+  "exKo": "지하철을 타요.",
+  "exEn": "I take the subway."
+ },
+ {
+  "id": "u5-06",
+  "unit": "u5",
+  "ko": "역",
+  "en": "station",
+  "exKo": "서울역에서 내려요.",
+  "exEn": "I get off at Seoul Station."
+ },
+ {
+  "id": "u5-07",
+  "unit": "u5",
+  "ko": "버스",
+  "en": "bus",
+  "exKo": "버스가 안 와요.",
+  "exEn": "The bus isn't coming."
+ },
+ {
+  "id": "u5-08",
+  "unit": "u5",
+  "ko": "택시",
+  "en": "taxi",
+  "exKo": "택시를 타고 가요.",
+  "exEn": "I go by taxi."
+ },
+ {
+  "id": "u5-09",
+  "unit": "u5",
+  "ko": "화장실",
+  "en": "bathroom, restroom",
+  "exKo": "화장실이 어디예요?",
+  "exEn": "Where is the bathroom?"
+ },
+ {
+  "id": "u5-10",
+  "unit": "u5",
+  "ko": "공항",
+  "en": "airport",
+  "exKo": "공항까지 얼마나 걸려요?",
+  "exEn": "How long does it take to the airport?"
+ },
+ {
+  "id": "u5-11",
+  "unit": "u5",
+  "ko": "호텔",
+  "en": "hotel",
+  "exKo": "호텔에서 쉬어요.",
+  "exEn": "I rest at the hotel."
+ },
+ {
+  "id": "u5-12",
+  "unit": "u5",
+  "ko": "오른쪽",
+  "en": "right (side)",
+  "exKo": "오른쪽으로 가세요.",
+  "exEn": "Please go to the right."
+ },
+ {
+  "id": "u5-13",
+  "unit": "u5",
+  "ko": "왼쪽",
+  "en": "left (side)",
+  "exKo": "왼쪽에 있어요.",
+  "exEn": "It's on the left."
+ },
+ {
+  "id": "u5-14",
+  "unit": "u5",
+  "ko": "앞",
+  "en": "front",
+  "exKo": "역 앞에서 만나요.",
+  "exEn": "Let's meet in front of the station."
+ },
+ {
+  "id": "u5-15",
+  "unit": "u5",
+  "ko": "뒤",
+  "en": "back, behind",
+  "exKo": "학교 뒤에 공원이 있어요.",
+  "exEn": "There's a park behind the school."
+ },
+ {
+  "id": "u5-16",
+  "unit": "u5",
+  "ko": "옆",
+  "en": "next to, beside",
+  "exKo": "은행 옆에 카페가 있어요.",
+  "exEn": "There's a café next to the bank."
+ },
+ {
+  "id": "u5-17",
+  "unit": "u5",
+  "ko": "쭉 가세요",
+  "en": "go straight",
+  "exKo": "이 길로 쭉 가세요.",
+  "exEn": "Go straight along this road."
+ },
+ {
+  "id": "u5-18",
+  "unit": "u5",
+  "ko": "멀어요",
+  "en": "is far (멀다)",
+  "exKo": "여기서 멀어요?",
+  "exEn": "Is it far from here?"
+ },
+ {
+  "id": "u5-19",
+  "unit": "u5",
+  "ko": "가까워요",
+  "en": "is close (가깝다)",
+  "exKo": "집이 회사에서 가까워요.",
+  "exEn": "My house is close to the office."
+ },
+ {
+  "id": "u5-20",
+  "unit": "u5",
+  "ko": "길",
+  "en": "road, way",
+  "exKo": "길을 잃었어요.",
+  "exEn": "I'm lost (I lost my way)."
+ },
+ {
+  "id": "u5-21",
+  "unit": "u5",
+  "ko": "타요",
+  "en": "ride, get on (타다)",
+  "exKo": "버스를 타요.",
+  "exEn": "I get on the bus."
+ },
+ {
+  "id": "u5-22",
+  "unit": "u5",
+  "ko": "내려요",
+  "en": "get off (내리다)",
+  "exKo": "다음 역에서 내려요.",
+  "exEn": "I get off at the next station."
+ },
+ {
+  "id": "u5-23",
+  "unit": "u5",
+  "ko": "얼마나 걸려요?",
+  "en": "how long does it take?",
+  "exKo": "걸어서 얼마나 걸려요?",
+  "exEn": "How long does it take on foot?"
+ },
+ {
+  "id": "u5-24",
+  "unit": "u5",
+  "ko": "까지",
+  "en": "to, until (particle)",
+  "exKo": "강남역까지 가 주세요.",
+  "exEn": "To Gangnam Station, please."
+ },
+ {
+  "id": "u6-01",
+  "unit": "u6",
+  "ko": "가족",
+  "en": "family",
+  "exKo": "가족이 몇 명이에요?",
+  "exEn": "How many people are in your family?"
+ },
+ {
+  "id": "u6-02",
+  "unit": "u6",
+  "ko": "엄마",
+  "en": "mom",
+  "exKo": "엄마가 요리를 잘해요.",
+  "exEn": "My mom cooks well."
+ },
+ {
+  "id": "u6-03",
+  "unit": "u6",
+  "ko": "아빠",
+  "en": "dad",
+  "exKo": "아빠는 회사원이에요.",
+  "exEn": "My dad is an office worker."
+ },
+ {
+  "id": "u6-04",
+  "unit": "u6",
+  "ko": "어머니",
+  "en": "mother",
+  "exKo": "어머니는 선생님이세요.",
+  "exEn": "My mother is a teacher."
+ },
+ {
+  "id": "u6-05",
+  "unit": "u6",
+  "ko": "아버지",
+  "en": "father",
+  "exKo": "아버지는 키가 크세요.",
+  "exEn": "My father is tall."
+ },
+ {
+  "id": "u6-06",
+  "unit": "u6",
+  "ko": "형",
+  "en": "older brother (said by a male)",
+  "exKo": "형은 대학생이에요.",
+  "exEn": "My older brother is a college student."
+ },
+ {
+  "id": "u6-07",
+  "unit": "u6",
+  "ko": "오빠",
+  "en": "older brother (said by a female)",
+  "exKo": "오빠가 한 명 있어요.",
+  "exEn": "I have one older brother."
+ },
+ {
+  "id": "u6-08",
+  "unit": "u6",
+  "ko": "누나",
+  "en": "older sister (said by a male)",
+  "exKo": "누나는 결혼했어요.",
+  "exEn": "My older sister is married."
+ },
+ {
+  "id": "u6-09",
+  "unit": "u6",
+  "ko": "언니",
+  "en": "older sister (said by a female)",
+  "exKo": "언니하고 쇼핑해요.",
+  "exEn": "I go shopping with my older sister."
+ },
+ {
+  "id": "u6-10",
+  "unit": "u6",
+  "ko": "동생",
+  "en": "younger sibling",
+  "exKo": "동생은 고등학생이에요.",
+  "exEn": "My younger sibling is a high schooler."
+ },
+ {
+  "id": "u6-11",
+  "unit": "u6",
+  "ko": "남자",
+  "en": "man, male",
+  "exKo": "저 남자는 누구예요?",
+  "exEn": "Who is that man?"
+ },
+ {
+  "id": "u6-12",
+  "unit": "u6",
+  "ko": "여자",
+  "en": "woman, female",
+  "exKo": "그 여자는 가수예요.",
+  "exEn": "That woman is a singer."
+ },
+ {
+  "id": "u6-13",
+  "unit": "u6",
+  "ko": "아이",
+  "en": "child",
+  "exKo": "아이가 두 명 있어요.",
+  "exEn": "I have two children."
+ },
+ {
+  "id": "u6-14",
+  "unit": "u6",
+  "ko": "남편",
+  "en": "husband",
+  "exKo": "남편은 요리사예요.",
+  "exEn": "My husband is a chef."
+ },
+ {
+  "id": "u6-15",
+  "unit": "u6",
+  "ko": "아내",
+  "en": "wife",
+  "exKo": "아내하고 여행을 가요.",
+  "exEn": "I travel with my wife."
+ },
+ {
+  "id": "u6-16",
+  "unit": "u6",
+  "ko": "키가 커요",
+  "en": "is tall (키가 크다)",
+  "exKo": "동생이 저보다 키가 커요.",
+  "exEn": "My younger sibling is taller than me."
+ },
+ {
+  "id": "u6-17",
+  "unit": "u6",
+  "ko": "키가 작아요",
+  "en": "is short (키가 작다)",
+  "exKo": "저는 키가 작아요.",
+  "exEn": "I'm short."
+ },
+ {
+  "id": "u6-18",
+  "unit": "u6",
+  "ko": "예뻐요",
+  "en": "is pretty (예쁘다)",
+  "exKo": "꽃이 정말 예뻐요.",
+  "exEn": "The flowers are really pretty."
+ },
+ {
+  "id": "u6-19",
+  "unit": "u6",
+  "ko": "멋있어요",
+  "en": "is cool, stylish (멋있다)",
+  "exKo": "그 배우는 멋있어요.",
+  "exEn": "That actor is cool."
+ },
+ {
+  "id": "u6-20",
+  "unit": "u6",
+  "ko": "착해요",
+  "en": "is kind, good-natured (착하다)",
+  "exKo": "제 친구는 착해요.",
+  "exEn": "My friend is kind."
+ },
+ {
+  "id": "u6-21",
+  "unit": "u6",
+  "ko": "살아요",
+  "en": "live (살다)",
+  "exKo": "서울에 살아요.",
+  "exEn": "I live in Seoul."
+ },
+ {
+  "id": "u6-22",
+  "unit": "u6",
+  "ko": "나이",
+  "en": "age",
+  "exKo": "나이가 어떻게 되세요?",
+  "exEn": "How old are you? (polite)"
+ },
+ {
+  "id": "u6-23",
+  "unit": "u6",
+  "ko": "살",
+  "en": "years old (with native numbers)",
+  "exKo": "저는 스물다섯 살이에요.",
+  "exEn": "I'm twenty-five years old."
+ },
+ {
+  "id": "u6-24",
+  "unit": "u6",
+  "ko": "결혼했어요",
+  "en": "is married (결혼하다)",
+  "exKo": "형은 작년에 결혼했어요.",
+  "exEn": "My brother got married last year."
+ },
+ {
+  "id": "u7-01",
+  "unit": "u7",
+  "ko": "취미",
+  "en": "hobby",
+  "exKo": "취미가 뭐예요?",
+  "exEn": "What's your hobby?"
+ },
+ {
+  "id": "u7-02",
+  "unit": "u7",
+  "ko": "영화",
+  "en": "movie",
+  "exKo": "영화를 보러 가요.",
+  "exEn": "I'm going to see a movie."
+ },
+ {
+  "id": "u7-03",
+  "unit": "u7",
+  "ko": "음악",
+  "en": "music",
+  "exKo": "음악을 들어요.",
+  "exEn": "I listen to music."
+ },
+ {
+  "id": "u7-04",
+  "unit": "u7",
+  "ko": "노래",
+  "en": "song",
+  "exKo": "노래를 불러요.",
+  "exEn": "I sing a song."
+ },
+ {
+  "id": "u7-05",
+  "unit": "u7",
+  "ko": "책",
+  "en": "book",
+  "exKo": "책을 읽어요.",
+  "exEn": "I read a book."
+ },
+ {
+  "id": "u7-06",
+  "unit": "u7",
+  "ko": "게임",
+  "en": "game",
+  "exKo": "동생하고 게임을 해요.",
+  "exEn": "I play games with my sibling."
+ },
+ {
+  "id": "u7-07",
+  "unit": "u7",
+  "ko": "사진",
+  "en": "photo",
+  "exKo": "사진을 찍어요.",
+  "exEn": "I take photos."
+ },
+ {
+  "id": "u7-08",
+  "unit": "u7",
+  "ko": "여행",
+  "en": "travel, trip",
+  "exKo": "여행을 좋아해요.",
+  "exEn": "I like traveling."
+ },
+ {
+  "id": "u7-09",
+  "unit": "u7",
+  "ko": "요리",
+  "en": "cooking",
+  "exKo": "요리를 배우고 싶어요.",
+  "exEn": "I want to learn to cook."
+ },
+ {
+  "id": "u7-10",
+  "unit": "u7",
+  "ko": "축구",
+  "en": "soccer",
+  "exKo": "주말에 축구를 해요.",
+  "exEn": "I play soccer on weekends."
+ },
+ {
+  "id": "u7-11",
+  "unit": "u7",
+  "ko": "좋아해요",
+  "en": "like (좋아하다)",
+  "exKo": "저는 고양이를 좋아해요.",
+  "exEn": "I like cats."
+ },
+ {
+  "id": "u7-12",
+  "unit": "u7",
+  "ko": "싫어해요",
+  "en": "dislike (싫어하다)",
+  "exKo": "저는 비를 싫어해요.",
+  "exEn": "I dislike rain."
+ },
+ {
+  "id": "u7-13",
+  "unit": "u7",
+  "ko": "봐요",
+  "en": "see, watch (보다)",
+  "exKo": "드라마를 봐요.",
+  "exEn": "I watch dramas."
+ },
+ {
+  "id": "u7-14",
+  "unit": "u7",
+  "ko": "들어요",
+  "en": "listen (듣다)",
+  "exKo": "라디오를 들어요.",
+  "exEn": "I listen to the radio."
+ },
+ {
+  "id": "u7-15",
+  "unit": "u7",
+  "ko": "읽어요",
+  "en": "read (읽다)",
+  "exKo": "신문을 읽어요.",
+  "exEn": "I read the newspaper."
+ },
+ {
+  "id": "u7-16",
+  "unit": "u7",
+  "ko": "불러요",
+  "en": "sing (부르다)",
+  "exKo": "노래방에서 노래를 불러요.",
+  "exEn": "I sing at the karaoke room."
+ },
+ {
+  "id": "u7-17",
+  "unit": "u7",
+  "ko": "찍어요",
+  "en": "take (a photo) (찍다)",
+  "exKo": "여기서 사진 찍어요!",
+  "exEn": "Let's take a photo here!"
+ },
+ {
+  "id": "u7-18",
+  "unit": "u7",
+  "ko": "만나요",
+  "en": "meet (만나다)",
+  "exKo": "친구를 만나요.",
+  "exEn": "I meet a friend."
+ },
+ {
+  "id": "u7-19",
+  "unit": "u7",
+  "ko": "놀아요",
+  "en": "play, hang out (놀다)",
+  "exKo": "공원에서 놀아요.",
+  "exEn": "We hang out at the park."
+ },
+ {
+  "id": "u7-20",
+  "unit": "u7",
+  "ko": "재미있어요",
+  "en": "is fun, interesting (재미있다)",
+  "exKo": "이 영화 재미있어요.",
+  "exEn": "This movie is fun."
+ },
+ {
+  "id": "u7-21",
+  "unit": "u7",
+  "ko": "재미없어요",
+  "en": "is boring (재미없다)",
+  "exKo": "그 책은 재미없어요.",
+  "exEn": "That book is boring."
+ },
+ {
+  "id": "u7-22",
+  "unit": "u7",
+  "ko": "같이",
+  "en": "together",
+  "exKo": "같이 가요!",
+  "exEn": "Let's go together!"
+ },
+ {
+  "id": "u7-23",
+  "unit": "u7",
+  "ko": "자주",
+  "en": "often",
+  "exKo": "자주 영화를 봐요.",
+  "exEn": "I often watch movies."
+ },
+ {
+  "id": "u7-24",
+  "unit": "u7",
+  "ko": "가끔",
+  "en": "sometimes",
+  "exKo": "가끔 요리해요.",
+  "exEn": "I sometimes cook."
+ },
+ {
+  "id": "u8-01",
+  "unit": "u8",
+  "ko": "날씨",
+  "en": "weather",
+  "exKo": "오늘 날씨가 좋아요.",
+  "exEn": "The weather is nice today."
+ },
+ {
+  "id": "u8-02",
+  "unit": "u8",
+  "ko": "더워요",
+  "en": "is hot (weather) (덥다)",
+  "exKo": "여름은 너무 더워요.",
+  "exEn": "Summer is too hot."
+ },
+ {
+  "id": "u8-03",
+  "unit": "u8",
+  "ko": "추워요",
+  "en": "is cold (weather) (춥다)",
+  "exKo": "밖이 추워요.",
+  "exEn": "It's cold outside."
+ },
+ {
+  "id": "u8-04",
+  "unit": "u8",
+  "ko": "따뜻해요",
+  "en": "is warm (따뜻하다)",
+  "exKo": "봄은 따뜻해요.",
+  "exEn": "Spring is warm."
+ },
+ {
+  "id": "u8-05",
+  "unit": "u8",
+  "ko": "시원해요",
+  "en": "is cool, refreshing (시원하다)",
+  "exKo": "바람이 시원해요.",
+  "exEn": "The breeze is cool."
+ },
+ {
+  "id": "u8-06",
+  "unit": "u8",
+  "ko": "비",
+  "en": "rain",
+  "exKo": "비가 와요.",
+  "exEn": "It's raining."
+ },
+ {
+  "id": "u8-07",
+  "unit": "u8",
+  "ko": "눈",
+  "en": "snow (also: eye)",
+  "exKo": "눈이 와요.",
+  "exEn": "It's snowing."
+ },
+ {
+  "id": "u8-08",
+  "unit": "u8",
+  "ko": "바람",
+  "en": "wind",
+  "exKo": "바람이 많이 불어요.",
+  "exEn": "The wind is blowing a lot."
+ },
+ {
+  "id": "u8-09",
+  "unit": "u8",
+  "ko": "봄",
+  "en": "spring",
+  "exKo": "봄에 꽃이 피어요.",
+  "exEn": "Flowers bloom in spring."
+ },
+ {
+  "id": "u8-10",
+  "unit": "u8",
+  "ko": "여름",
+  "en": "summer",
+  "exKo": "여름에 바다에 가요.",
+  "exEn": "I go to the beach in summer."
+ },
+ {
+  "id": "u8-11",
+  "unit": "u8",
+  "ko": "가을",
+  "en": "autumn",
+  "exKo": "가을 하늘이 예뻐요.",
+  "exEn": "The autumn sky is pretty."
+ },
+ {
+  "id": "u8-12",
+  "unit": "u8",
+  "ko": "겨울",
+  "en": "winter",
+  "exKo": "겨울에 눈이 와요.",
+  "exEn": "It snows in winter."
+ },
+ {
+  "id": "u8-13",
+  "unit": "u8",
+  "ko": "좋아요",
+  "en": "is good (좋다)",
+  "exKo": "기분이 좋아요.",
+  "exEn": "I'm in a good mood."
+ },
+ {
+  "id": "u8-14",
+  "unit": "u8",
+  "ko": "나빠요",
+  "en": "is bad (나쁘다)",
+  "exKo": "날씨가 나빠요.",
+  "exEn": "The weather is bad."
+ },
+ {
+  "id": "u8-15",
+  "unit": "u8",
+  "ko": "기분",
+  "en": "mood, feeling",
+  "exKo": "오늘 기분이 어때요?",
+  "exEn": "How are you feeling today?"
+ },
+ {
+  "id": "u8-16",
+  "unit": "u8",
+  "ko": "기뻐요",
+  "en": "is glad, happy (기쁘다)",
+  "exKo": "만나서 정말 기뻐요.",
+  "exEn": "I'm really glad to meet you."
+ },
+ {
+  "id": "u8-17",
+  "unit": "u8",
+  "ko": "슬퍼요",
+  "en": "is sad (슬프다)",
+  "exKo": "그 영화는 슬퍼요.",
+  "exEn": "That movie is sad."
+ },
+ {
+  "id": "u8-18",
+  "unit": "u8",
+  "ko": "행복해요",
+  "en": "is happy (행복하다)",
+  "exKo": "지금 행복해요.",
+  "exEn": "I'm happy now."
+ },
+ {
+  "id": "u8-19",
+  "unit": "u8",
+  "ko": "피곤해요",
+  "en": "is tired (피곤하다)",
+  "exKo": "오늘 너무 피곤해요.",
+  "exEn": "I'm so tired today."
+ },
+ {
+  "id": "u8-20",
+  "unit": "u8",
+  "ko": "아파요",
+  "en": "hurts, is sick (아프다)",
+  "exKo": "머리가 아파요.",
+  "exEn": "My head hurts."
+ },
+ {
+  "id": "u8-21",
+  "unit": "u8",
+  "ko": "바빠요",
+  "en": "is busy (바쁘다)",
+  "exKo": "요즘 바빠요.",
+  "exEn": "I'm busy these days."
+ },
+ {
+  "id": "u8-22",
+  "unit": "u8",
+  "ko": "심심해요",
+  "en": "is bored (심심하다)",
+  "exKo": "집에 있어서 심심해요.",
+  "exEn": "I'm bored because I'm at home."
+ },
+ {
+  "id": "u8-23",
+  "unit": "u8",
+  "ko": "화가 나요",
+  "en": "be angry (화가 나다)",
+  "exKo": "동생 때문에 화가 나요.",
+  "exEn": "I'm angry because of my sibling."
+ },
+ {
+  "id": "u8-24",
+  "unit": "u8",
+  "ko": "걱정돼요",
+  "en": "be worried (걱정되다)",
+  "exKo": "시험이 걱정돼요.",
+  "exEn": "I'm worried about the exam."
+ },
+ {
+  "id": "u9-01",
+  "unit": "u9",
+  "ko": "비행기",
+  "en": "airplane",
+  "exKo": "비행기를 타요.",
+  "exEn": "I take a plane."
+ },
+ {
+  "id": "u9-02",
+  "unit": "u9",
+  "ko": "표",
+  "en": "ticket",
+  "exKo": "표 두 장 주세요.",
+  "exEn": "Two tickets, please."
+ },
+ {
+  "id": "u9-03",
+  "unit": "u9",
+  "ko": "여권",
+  "en": "passport",
+  "exKo": "여권을 보여 주세요.",
+  "exEn": "Please show your passport."
+ },
+ {
+  "id": "u9-04",
+  "unit": "u9",
+  "ko": "예약",
+  "en": "reservation",
+  "exKo": "예약했어요.",
+  "exEn": "I made a reservation."
+ },
+ {
+  "id": "u9-05",
+  "unit": "u9",
+  "ko": "방",
+  "en": "room",
+  "exKo": "방이 깨끗해요.",
+  "exEn": "The room is clean."
+ },
+ {
+  "id": "u9-06",
+  "unit": "u9",
+  "ko": "짐",
+  "en": "luggage, baggage",
+  "exKo": "짐이 많아요.",
+  "exEn": "I have a lot of luggage."
+ },
+ {
+  "id": "u9-07",
+  "unit": "u9",
+  "ko": "도와주세요",
+  "en": "please help me",
+  "exKo": "길을 잃었어요. 도와주세요!",
+  "exEn": "I'm lost. Please help me!"
+ },
+ {
+  "id": "u9-08",
+  "unit": "u9",
+  "ko": "다시",
+  "en": "again",
+  "exKo": "다시 한번 말해 주세요.",
+  "exEn": "Please say it one more time."
+ },
+ {
+  "id": "u9-09",
+  "unit": "u9",
+  "ko": "천천히",
+  "en": "slowly",
+  "exKo": "천천히 말해 주세요.",
+  "exEn": "Please speak slowly."
+ },
+ {
+  "id": "u9-10",
+  "unit": "u9",
+  "ko": "알아요",
+  "en": "know (알다)",
+  "exKo": "그 식당 알아요?",
+  "exEn": "Do you know that restaurant?"
+ },
+ {
+  "id": "u9-11",
+  "unit": "u9",
+  "ko": "몰라요",
+  "en": "don't know (모르다)",
+  "exKo": "잘 몰라요.",
+  "exEn": "I don't really know."
+ },
+ {
+  "id": "u9-12",
+  "unit": "u9",
+  "ko": "이해해요",
+  "en": "understand (이해하다)",
+  "exKo": "이해했어요.",
+  "exEn": "I understood."
+ },
+ {
+  "id": "u9-13",
+  "unit": "u9",
+  "ko": "산",
+  "en": "mountain",
+  "exKo": "주말에 산에 가요.",
+  "exEn": "I go to the mountains on the weekend."
+ },
+ {
+  "id": "u9-14",
+  "unit": "u9",
+  "ko": "바다",
+  "en": "sea, beach",
+  "exKo": "바다가 정말 파래요.",
+  "exEn": "The sea is really blue."
+ },
+ {
+  "id": "u9-15",
+  "unit": "u9",
+  "ko": "구경해요",
+  "en": "look around, sightsee (구경하다)",
+  "exKo": "시장을 구경해요.",
+  "exEn": "I look around the market."
+ },
+ {
+  "id": "u9-16",
+  "unit": "u9",
+  "ko": "계획",
+  "en": "plan",
+  "exKo": "방학 계획이 있어요?",
+  "exEn": "Do you have plans for vacation?"
+ },
+ {
+  "id": "u9-17",
+  "unit": "u9",
+  "ko": "다음 주",
+  "en": "next week",
+  "exKo": "다음 주에 부산에 가요.",
+  "exEn": "I'm going to Busan next week."
+ },
+ {
+  "id": "u9-18",
+  "unit": "u9",
+  "ko": "기다려요",
+  "en": "wait (기다리다)",
+  "exKo": "잠깐만 기다려 주세요.",
+  "exEn": "Please wait a moment."
+ },
+ {
+  "id": "u9-19",
+  "unit": "u9",
+  "ko": "출발해요",
+  "en": "depart (출발하다)",
+  "exKo": "기차가 아홉 시에 출발해요.",
+  "exEn": "The train departs at nine."
+ },
+ {
+  "id": "u9-20",
+  "unit": "u9",
+  "ko": "도착해요",
+  "en": "arrive (도착하다)",
+  "exKo": "몇 시에 도착해요?",
+  "exEn": "What time do you arrive?"
+ },
+ {
+  "id": "u9-21",
+  "unit": "u9",
+  "ko": "사진 찍어도 돼요?",
+  "en": "may I take a photo?",
+  "exKo": "여기서 사진 찍어도 돼요?",
+  "exEn": "May I take photos here?"
+ },
+ {
+  "id": "u9-22",
+  "unit": "u9",
+  "ko": "얼마 동안",
+  "en": "for how long",
+  "exKo": "얼마 동안 여행해요?",
+  "exEn": "How long are you traveling for?"
+ }
+]

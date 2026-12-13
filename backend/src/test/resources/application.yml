@@ -1,0 +1,15 @@
+# Test overrides: a throwaway in-memory database, and AI switched on but never really called
+# (tests replace ClaudeGateway with a mock).
+spring:
+  datasource:
+    url: jdbc:h2:mem:hanbit-test;DB_CLOSE_DELAY=-1
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+
+hanbit:
+  progress:
+    max-size: 5000
+  ai:
+    model: claude-test-model
+    enabled: true

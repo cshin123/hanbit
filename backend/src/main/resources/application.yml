@@ -1,0 +1,32 @@
+# Hanbit API server configuration.
+# Every value can be overridden with an environment variable, e.g. HANBIT_AI_MODEL=claude-haiku-5-5.
+
+spring:
+  application:
+    name: hanbit-server
+  datasource:
+    # A small embedded database file next to wherever the server is started (./data/hanbit.mv.db).
+    url: jdbc:h2:file:./data/hanbit
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      # Creates/updates the single `progress` table automatically. Use Flyway or Liquibase before production.
+      ddl-auto: update
+    # Don't hold a database session open while the JSON response is written.
+    open-in-view: false
+
+server:
+  port: 8080
+  error:
+    include-message: always
+
+hanbit:
+  progress:
+    # Largest progress document accepted, in characters. A heavy user's blob is ~200 KB; this leaves headroom.
+    max-size: 2000000
+  ai:
+    # Model for all AI features. claude-haiku-5-5 is cheaper and faster; claude-opus-5-5 is the most capable Opus.
+    model: claude-sonnet-5-5
+    # Set to false to hide AI features even when credentials are present.
+    enabled: true
