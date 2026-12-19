@@ -6,8 +6,9 @@
  *
  * Conflicts are detected with a revision number (optimistic concurrency): each save sends the revision it
  * started from (`baseRevision`). If another device saved in the meantime, the server answers 409 with its
- * copy. The rule for resolving it is "most recent edit wins": if the server copy was saved after our last
- * local edit we adopt it, otherwise we retry our save on top of the server's revision.
+ * copy. The two copies are then merged (merge.ts): cards keep their most recent review, finished lessons
+ * stay finished, and settings come from whichever copy was edited last. The merged document is saved on
+ * top of the server's revision, so neither device's study is lost.
  *
  * Sync bookkeeping is stored next to the progress (`hanbit.sync.v1`):
  *  - revision:   the server revision our local copy is based on
@@ -15,6 +16,8 @@
  *  - modifiedAt: time of the last local edit, used to resolve conflicts
  */
 import { ApiError, type ProgressDocument } from '../api/client';
+import { mergeProgress } from './merge';
+import { normalizeProgress } from './progress';
 import type { ProgressStore } from './store';
 
 export const SYNC_KEY = 'hanbit.sync.v1';
@@ -41,6 +44,10 @@ export interface SyncOptions {
   now?: () => number;
   /** Called when a newer server copy replaced local progress, so the UI can say so. */
   onReplaced?: () => void;
+  /** Called when local progress was combined with work saved on another device. */
+  onMerged?: () => void;
+  /** Called when the server says the session has ended (401), so the app can ask the learner to sign in. */
+  onUnauthorized?: () => void;
 }
 
 export class ProgressSync {
@@ -158,13 +165,15 @@ export class ProgressSync {
         const current = (e.body as { current?: ProgressDocument } | undefined)?.current;
         if (!current) return this.handleFailure(e);
         const serverTime = current.updatedAt ? Date.parse(current.updatedAt) : 0;
-        if (serverTime > this.meta.modifiedAt || !retryOnConflict) {
-          this.adopt(current, true);
-          this.setStatus('saved');
-        } else {
-          this.setMeta({ revision: current.revision });
-          return this.doPush(false);
-        }
+        const merged = mergeProgress(this.store.progress, normalizeProgress(current.data), this.meta.modifiedAt >= serverTime);
+        // 'server' so the store change isn't counted as a new local edit; the merge is saved below.
+        this.store.replace(merged, 'server');
+        this.setMeta({ revision: current.revision, dirty: true });
+        this.options.onMerged?.();
+        if (retryOnConflict) return this.doPush(false);
+        // Another device saved again in the meantime: try once more after the usual pause.
+        this.setStatus('idle');
+        this.schedule();
         return;
       }
       this.handleFailure(e);
@@ -179,6 +188,11 @@ export class ProgressSync {
   }
 
   private handleFailure(e: unknown): void {
+    if (e instanceof ApiError && e.status === 401) {
+      this.setStatus('error');
+      this.options.onUnauthorized?.();
+      return;
+    }
     const offline = e instanceof ApiError && (e.status === 0 || e.status >= 500);
     this.setStatus(offline ? 'offline' : 'error');
     if (!offline) console.warn('Progress sync failed', e);

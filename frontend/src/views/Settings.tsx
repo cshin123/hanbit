@@ -1,5 +1,5 @@
 /**
- * Settings: daily study, audio, AI status, appearance and data (export, import, reset).
+ * Settings: account, daily study, audio, AI status, appearance and data (export, import, reset).
  *
  * Unlike the original app there is no API key field: AI runs on the server, which reads its own
  * credentials. This screen just reports whether the server has AI available.
@@ -10,6 +10,7 @@ import { Modal } from '../components/common';
 import { useToast } from '../components/Toasts';
 import { canListen, koreanVoices, onVoicesChanged, speak } from '../lib/speech';
 import { today } from '../lib/util';
+import { useAccount } from '../state/account';
 import { useAi } from '../state/AppContext';
 import { store, update, useProgress } from '../state/store';
 import type { Level, Settings as S, Theme } from '../types';
@@ -23,6 +24,19 @@ export function Settings() {
   const [voices, setVoices] = useState(koreanVoices());
   const [confirmReset, setConfirmReset] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
+  const account = useAccount();
+  const [signingOut, setSigningOut] = useState(false);
+
+  const signOut = async () => {
+    if (!account) return;
+    setSigningOut(true);
+    try {
+      await account.signOut();
+    } catch (err) {
+      toast((err as Error).message, 'bad');
+      setSigningOut(false);
+    }
+  };
 
   useEffect(() => {
     const unsubscribe = onVoicesChanged(() => setVoices(koreanVoices()));
@@ -136,9 +150,22 @@ export function Settings() {
         </div>
       </div>
 
+      {account && (
+        <div className="card">
+          <h3>Account</h3>
+          <p>
+            Signed in as <b>{account.account.email}</b>
+            {account.offline && <span className="muted small"> · offline, saving in this browser</span>}
+          </p>
+          <button type="button" className="btn" onClick={signOut} disabled={signingOut}>
+            {signingOut ? 'Signing out…' : 'Sign out'}
+          </button>
+        </div>
+      )}
+
       <div className="card">
         <h3>Your data</h3>
-        <p className="muted small">Progress is saved in this browser and synced to the Hanbit server. You can also keep a backup file.</p>
+        <p className="muted small">Progress is saved in this browser and synced to your account on the Hanbit server. You can also keep a backup file.</p>
         <div className="actions">
           <button type="button" className="btn" onClick={exportBackup}>⬇ Export backup</button>
           <button type="button" className="btn" onClick={() => fileRef.current?.click()}>⬆ Import backup</button>

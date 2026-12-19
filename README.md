@@ -29,6 +29,12 @@ cd frontend; npm run build:backend        # builds into backend/src/main/resourc
 cd ../backend; ./mvnw spring-boot:run     # app + API on http://localhost:8080
 ```
 
+**Accounts:** sign up with an email and password on first visit. Progress saved before accounts existed is
+given to the first account created. Course content is public; progress and AI features need an account.
+
+**Data:** progress is stored in `~/.hanbit/hanbit.mv.db`. Set `HANBIT_DATA_DIR` to use another folder.
+The schema is managed by Flyway (`backend/src/main/resources/db/migration`).
+
 **AI features** (optional): the server reads Anthropic credentials, and the browser never sees them.
 
 ```powershell

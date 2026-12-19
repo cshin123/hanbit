@@ -23,16 +23,38 @@ export interface ProgressDocument {
   updatedAt: string | null;
 }
 
+/** The signed-in account. */
+export interface Account {
+  id: string;
+  email: string;
+}
+
+/**
+ * The CSRF token the server put in the `XSRF-TOKEN` cookie. Every request that changes something must
+ * send it back in the `X-XSRF-TOKEN` header; another site can't read this cookie, so it can't forge requests.
+ */
+export function csrfToken(): string | null {
+  if (typeof document === 'undefined') return null;
+  const m = document.cookie.match(/(?:^|;\s*)XSRF-TOKEN=([^;]*)/);
+  return m ? decodeURIComponent(m[1]) : null;
+}
+
 /**
  * Sends a JSON request and parses the JSON reply. Errors come back from Spring as problem details
  * (`{status, title, detail}`); `detail` is written for people, so it becomes the error message.
+ * The session cookie goes along automatically, because the API is on the same origin.
  */
 async function request<T>(method: string, path: string, body?: unknown): Promise<T> {
+  const headers: Record<string, string> = {};
+  if (body !== undefined) headers['Content-Type'] = 'application/json';
+  const token = method === 'GET' ? null : csrfToken();
+  if (token) headers['X-XSRF-TOKEN'] = token;
   let res: Response;
   try {
     res = await fetch(path, {
       method,
-      headers: body === undefined ? undefined : { 'Content-Type': 'application/json' },
+      headers,
+      credentials: 'same-origin',
       body: body === undefined ? undefined : JSON.stringify(body)
     });
   } catch {
@@ -47,6 +69,12 @@ async function request<T>(method: string, path: string, body?: unknown): Promise
 }
 
 export const api = {
+  /** The signed-in account; rejects with `ApiError` 401 when signed out. Also sets the CSRF cookie. */
+  me: () => request<Account>('GET', '/api/auth/me'),
+  register: (email: string, password: string) => request<Account>('POST', '/api/auth/register', { email, password }),
+  login: (email: string, password: string) => request<Account>('POST', '/api/auth/login', { email, password }),
+  logout: () => request<void>('POST', '/api/auth/logout'),
+
   /** All course content in one request (about 200 KB, cached by the browser for 10 minutes). */
   content: () => request<Content>('GET', '/api/content'),
 

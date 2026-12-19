@@ -4,6 +4,8 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.context.properties.ConfigurationPropertiesScan;
 
+import com.hanbit.common.DataDirectory;
+
 /**
  * Entry point of the Hanbit API server.
  *
@@ -20,6 +22,7 @@ import org.springframework.boot.context.properties.ConfigurationPropertiesScan;
 public class HanbitApplication {
 
 	public static void main(String[] args) {
+		DataDirectory.prepare();
 		SpringApplication.run(HanbitApplication.class, args);
 	}
 }

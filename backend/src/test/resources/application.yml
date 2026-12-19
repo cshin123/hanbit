@@ -5,7 +5,8 @@ spring:
     url: jdbc:h2:mem:hanbit-test;DB_CLOSE_DELAY=-1
   jpa:
     hibernate:
-      ddl-auto: create-drop
+      # Same as production: Flyway builds the schema, Hibernate validates it against the entities.
+      ddl-auto: validate
 
 hanbit:
   progress:

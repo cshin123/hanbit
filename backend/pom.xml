@@ -51,6 +51,16 @@
 			<artifactId>h2</artifactId>
 			<scope>runtime</scope>
 		</dependency>
+		<!-- Accounts: email/password sign-in with server sessions -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-security</artifactId>
+		</dependency>
+		<!-- Versioned schema migrations (src/main/resources/db/migration) -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-flyway</artifactId>
+		</dependency>
 		<!-- Official Anthropic Java SDK for the Claude API -->
 		<dependency>
 			<groupId>com.anthropic</groupId>
@@ -59,6 +69,11 @@
 		</dependency>
 
 		<!-- Tests: JUnit 5, AssertJ, Mockito, MockMvc and the JPA test slice -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-security-test</artifactId>
+			<scope>test</scope>
+		</dependency>
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-webmvc-test</artifactId>
