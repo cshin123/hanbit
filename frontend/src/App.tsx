@@ -26,10 +26,13 @@ import type { AiStatus, Content } from './types';
 import { Grammar } from './views/Grammar';
 import { Hangul } from './views/Hangul';
 import { Home } from './views/Home';
+import { Listen } from './views/Listen';
+import { Mistakes } from './views/Mistakes';
 import { Review } from './views/Review';
 import { Settings } from './views/Settings';
 import { Stories } from './views/Stories';
 import { Talk } from './views/Talk';
+import { Today } from './views/Today';
 import { Words } from './views/Words';
 
 const CONTENT_CACHE_KEY = 'hanbit.content.v1';
@@ -105,7 +108,10 @@ function Boot() {
             <Routes>
               <Route path="/" element={<Navigate to="/home" replace />} />
               <Route path="/home" element={<Home />} />
+              <Route path="/today" element={<Today />} />
               <Route path="/review" element={<Review />} />
+              <Route path="/listen" element={<Listen />} />
+              <Route path="/mistakes" element={<Mistakes />} />
               <Route path="/hangul" element={<Hangul />} />
               <Route path="/stories/:id?" element={<Stories />} />
               <Route path="/talk/:id?" element={<Talk />} />

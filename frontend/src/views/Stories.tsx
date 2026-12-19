@@ -14,7 +14,7 @@ import { useToast } from '../components/Toasts';
 import { speak, stopSpeaking } from '../lib/speech';
 import { knownWords } from '../lib/words';
 import { useAi, useAllStories, useContent, useLexicon } from '../state/AppContext';
-import { addXP } from '../state/progress';
+import { addXP, finishLesson } from '../state/progress';
 import { store, update, useProgress } from '../state/store';
 import type { Level, Story } from '../types';
 
@@ -251,8 +251,7 @@ function Reader({ id }: { id: string }) {
           className="btn primary"
           onClick={() => {
             update((d) => {
-              if (!d.done.stories[s.id]) addXP(d, 20);
-              d.done.stories[s.id] = true;
+              if (finishLesson(d, 'stories', s.id)) addXP(d, 20);
             });
             toast('Story complete! +20 XP');
           }}

@@ -1,15 +1,17 @@
 /**
- * Home: greeting and stats, the daily XP ring, "Up next", study-card counts with a 14-day forecast,
+ * Home: greeting and stats, the daily XP ring, the next step of today's lesson, study-card counts with a 14-day forecast,
  * word status breakdown, a 17-week activity heatmap, and the learning path.
  */
 import { Link, useNavigate } from 'react-router-dom';
 import { Bar, Ring, SpeakButton } from '../components/common';
-import { heatLevel, nextStep, unitProgress } from '../lib/path';
+import { heatLevel, unitProgress } from '../lib/path';
+import { todayPlan } from '../lib/today';
 import { counts, forecast, stats } from '../lib/srs';
 import { today } from '../lib/util';
 import { useContent, useLexicon } from '../state/AppContext';
 import { currentStreak } from '../state/progress';
 import { update, useProgress } from '../state/store';
+import { useOpenStep } from './Today';
 
 export function Home() {
   const p = useProgress();
@@ -21,7 +23,9 @@ export function Home() {
   const goal = p.settings.dailyGoal || 60;
   const c = counts(p, lex);
   const st = stats(p, lex);
-  const ns = nextStep(content, p, lex);
+  const plan = todayPlan(content, p, lex);
+  const next = plan.find((s) => !s.done);
+  const openStep = useOpenStep();
   const fc = forecast(p, 14);
   const fmax = Math.max(1, ...fc);
   const hour = new Date().getHours();
@@ -63,15 +67,28 @@ export function Home() {
         <Ring pct={dayXp / goal} size={132} label={<>{dayXp}<span className="of">/{goal}</span></>} sub="XP today" />
       </section>
 
-      <Link className="next-step" to={ns.go} onClick={() => ns.unit && update((d) => (d.unitFocus = ns.unit!))}>
-        <span className="ns-icon">{ns.icon}</span>
-        <span>
-          <small>UP NEXT</small>
-          <b>{ns.title}</b>
-          <span className="muted">{ns.sub}</span>
-        </span>
-        <span className="ns-go">→</span>
-      </Link>
+      {next ? (
+        <button type="button" className="next-step" onClick={() => openStep(next)}>
+          <span className="ns-icon">{next.icon}</span>
+          <span>
+            <small>TODAY'S LESSON · {plan.filter((s) => s.done).length} / {plan.length} DONE</small>
+            <b>{next.title}</b>
+            <span className="muted">{next.sub}</span>
+          </span>
+          <span className="ns-go">→</span>
+        </button>
+      ) : (
+        <Link className="next-step" to="/today">
+          <span className="ns-icon">🎉</span>
+          <span>
+            <small>TODAY'S LESSON · ALL DONE</small>
+            <b>You're done for today</b>
+            <span className="muted">Chat with the AI partner or read a story for extra practice.</span>
+          </span>
+          <span className="ns-go">→</span>
+        </Link>
+      )}
+      <div className="today-link"><Link to="/today">See today's full plan</Link></div>
 
       <section className="grid-2">
         <div className="card">

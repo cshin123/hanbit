@@ -16,6 +16,7 @@ import { KoreanInput } from '../components/KoreanInput';
 import { hasHangul } from '../lib/hangul';
 import { speak } from '../lib/speech';
 import { chatContext } from '../lib/aiContext';
+import { recordMistake } from '../lib/mistakes';
 import { addCustomWord, ensureStudyCard } from '../lib/words';
 import { useAi, useContent, useLexicon } from '../state/AppContext';
 import { addXP } from '../state/progress';
@@ -155,7 +156,12 @@ function Chat({ session, setSession }: { session: Session; setSession: (s: Sessi
       // A correction belongs to the learner's most recent message.
       if (r.correction) {
         const idx = log.map((m) => m.who).lastIndexOf('me');
-        if (idx >= 0) log[idx] = { ...(log[idx] as Extract<Msg, { who: 'me' }>), correction: r.correction };
+        if (idx >= 0) {
+          const mine = log[idx] as Extract<Msg, { who: 'me' }>;
+          log[idx] = { ...mine, correction: r.correction };
+          const { corrected, explanation } = r.correction;
+          update((d) => recordMistake(d, { source: 'chat', wrong: mine.text, right: corrected, note: explanation }));
+        }
       }
       log.push({ who: 'ai', ...r });
       next = { ...base, history, log };

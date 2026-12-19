@@ -16,7 +16,7 @@ import { similarity } from '../lib/hangul';
 import { canListen, listen, speak } from '../lib/speech';
 import { addCustomWord, ensureStudyCard } from '../lib/words';
 import { useContent, useLexicon } from '../state/AppContext';
-import { addXP } from '../state/progress';
+import { addXP, finishLesson } from '../state/progress';
 import { update, useProgress } from '../state/store';
 import type { Dialogue, DialogueChoice, RolePlayMode } from '../types';
 
@@ -73,11 +73,8 @@ function RolePlayGame({ d }: { d: Dialogue }) {
   const finish = () => {
     let first = false;
     update((draft) => {
-      first = !draft.done.dialogues[d.id];
-      if (first) {
-        draft.done.dialogues[d.id] = true;
-        addXP(draft, 15);
-      }
+      first = finishLesson(draft, 'dialogues', d.id);
+      if (first) addXP(draft, 15);
     });
     setFinished({ first });
   };

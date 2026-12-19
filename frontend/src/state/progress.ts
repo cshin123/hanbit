@@ -40,6 +40,7 @@ export function defaultProgress(): Progress {
     settings: defaultSettings(),
     done: { grammar: {}, stories: {}, dialogues: {}, hangul: {} },
     custom: { words: [], stories: [] },
+    mistakes: [],
     unitFocus: null
   };
 }
@@ -94,6 +95,18 @@ export function addXP(p: Progress, n: number, now: Date = new Date()): void {
   }
   day(p, t).xp += n;
   p.xp += n;
+}
+
+/**
+ * Marks a grammar lesson, story or dialogue finished and counts it in today's log. Mutates `p`.
+ * Returns true only the first time, so callers award completion XP once.
+ */
+export function finishLesson(p: Progress, kind: 'grammar' | 'stories' | 'dialogues', id: string, now: Date = new Date()): boolean {
+  if (p.done[kind][id]) return false;
+  p.done[kind][id] = true;
+  const log = day(p, today(now));
+  log.lessons = (log.lessons ?? 0) + 1;
+  return true;
 }
 
 /** The streak to display: it only counts while the learner studied today or yesterday. */

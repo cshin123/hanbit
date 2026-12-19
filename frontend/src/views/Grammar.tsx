@@ -8,9 +8,10 @@ import { api } from '../api/client';
 import { Bar, MicButton, SpeakButton } from '../components/common';
 import { useToast } from '../components/Toasts';
 import { speak } from '../lib/speech';
+import { recordMistake } from '../lib/mistakes';
 import { shuffle } from '../lib/util';
 import { useAi, useContent } from '../state/AppContext';
-import { addXP } from '../state/progress';
+import { addXP, finishLesson } from '../state/progress';
 import { update, useProgress } from '../state/store';
 import type { GrammarLesson, QuizItem } from '../types';
 
@@ -54,8 +55,8 @@ export const passMark = (n: number) => Math.ceil(n * 0.66);
  * The full sentence for a quiz answer: the blank filled in, with a trailing hint like "(to school)"
  * removed. Questions written as "A → ___" are transformations, so the answer alone is the sentence.
  */
-export function filledSentence(q: QuizItem): string {
-  return q.q.includes('→') ? q.opts[q.a] : q.q.replace('___', q.opts[q.a]).replace(/\s*\(.*?\)\s*$/, '');
+export function filledSentence(q: QuizItem, option: number = q.a): string {
+  return q.q.includes('→') ? q.opts[option] : q.q.replace('___', q.opts[option]).replace(/\s*\(.*?\)\s*$/, '');
 }
 
 function Lesson({ id }: { id: string }) {
@@ -148,11 +149,9 @@ function LessonQuiz({ g, next }: { g: GrammarLesson; next?: GrammarLesson }) {
     setRight(newRight);
     update((d) => {
       if (ok) addXP(d, 1);
+      else recordMistake(d, { source: 'grammar', wrong: filledSentence(q, j), right: filledSentence(q), note: `${q.en} (${g.title})` });
       // Completing the last question with a pass marks the lesson done (once).
-      if (qi === quiz.length - 1 && newRight >= passMark(quiz.length) && !d.done.grammar[g.id]) {
-        d.done.grammar[g.id] = true;
-        addXP(d, 15);
-      }
+      if (qi === quiz.length - 1 && newRight >= passMark(quiz.length) && finishLesson(d, 'grammar', g.id)) addXP(d, 15);
     });
     void speak(filledSentence(q));
   };

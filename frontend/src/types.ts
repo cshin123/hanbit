@@ -165,6 +165,39 @@ export interface DayLog {
   reviews: number;
   newCards: number;
   minutes: number;
+  /** Listening sessions finished. */
+  listening?: number;
+  /** Mistakes answered in the mistakes review. */
+  fixes?: number;
+  /** Grammar lessons, stories and dialogues finished for the first time. */
+  lessons?: number;
+}
+
+/** Where a mistake was made. */
+export type MistakeSource = 'grammar' | 'chat' | 'listening';
+
+/**
+ * Something the learner got wrong, kept so it can be practised until it sticks.
+ * The same mistake made again (same `id`) bumps `count` instead of adding a duplicate.
+ */
+export interface Mistake {
+  /** `<source>:<correct Korean>`. */
+  id: string;
+  source: MistakeSource;
+  /** What the learner said, typed or picked. */
+  wrong: string;
+  /** The correct Korean. */
+  right: string;
+  /** English meaning or the explanation of the error. */
+  note: string;
+  created: number;
+  /** Last time it was made or practised. */
+  last: number;
+  /** How many times it was made. */
+  count: number;
+  /** Correct answers in a row in the mistakes review; two in a row resolve it. */
+  streak: number;
+  resolved: boolean;
 }
 
 export type Level = 'beginner' | 'elementary' | 'intermediate';
@@ -209,6 +242,7 @@ export interface Progress {
     hangul: Record<string, boolean>;
   };
   custom: { words: Word[]; stories: Story[] };
+  mistakes: Mistake[];
   /** When set, new cards come from this unit first. */
   unitFocus: string | null;
   welcomed?: boolean;

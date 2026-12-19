@@ -12,12 +12,15 @@ import { today } from '../lib/util';
 
 const NAV: [path: string, icon: string, label: string][] = [
   ['home', '🏠', 'Home'],
+  ['today', '☀️', 'Today'],
   ['review', '🃏', 'Study'],
   ['hangul', '🔤', 'Hangul'],
   ['stories', '📖', 'Stories'],
   ['talk', '💬', 'Talk'],
+  ['listen', '🎧', 'Listen'],
   ['grammar', '📐', 'Grammar'],
   ['words', '📚', 'Words'],
+  ['mistakes', '🩹', 'Mistakes'],
   ['settings', '⚙️', 'Settings']
 ];
 
@@ -41,6 +44,7 @@ export function Layout({ syncStatus, children }: { syncStatus: SyncStatus; child
   const view = useLocation().pathname.split('/')[1] || 'home';
   const c = counts(p, lex, now);
   const due = c.learning + c.review;
+  const openCount = p.mistakes.filter((m) => !m.resolved).length;
 
   return (
     <>
@@ -58,6 +62,7 @@ export function Layout({ syncStatus, children }: { syncStatus: SyncStatus; child
               <span className="ni">{icon}</span>
               <span className="nt">{label}</span>
               {path === 'review' && due > 0 && <span className="badge-n">{due}</span>}
+              {path === 'mistakes' && openCount > 0 && <span className="badge-n">{openCount}</span>}
             </NavLink>
           ))}
         </nav>
