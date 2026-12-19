@@ -288,15 +288,14 @@ export function checkTyped(word: Pick<Word, 'ko'>, typed: string): { verdict: 'c
   return { verdict: 'wrong', suggest: 1 };
 }
 
-/** Lower case, apostrophes dropped, other punctuation to spaces, and filler words removed. */
+/**
+ * Lower case, apostrophes dropped, other punctuation to spaces, and filler words removed, unless the
+ * answer is nothing but filler (the particle meaning "to" has to stay "to").
+ */
 function normMeaning(s: string): string {
-  return s
-    .toLowerCase()
-    .replace(/[’']/g, '')
-    .replace(/[^a-z0-9\s]/g, ' ')
-    .replace(/\b(to|is|are|be|a|an|the|it|its)\b/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
+  const squash = (x: string) => x.replace(/\s+/g, ' ').trim();
+  const plain = squash(s.toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9\s]/g, ' '));
+  return squash(plain.replace(/\b(to|is|are|be|a|an|the|it|its)\b/g, ' ')) || plain;
 }
 
 /**

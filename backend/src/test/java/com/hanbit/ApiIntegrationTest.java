@@ -1,5 +1,7 @@
 package com.hanbit;
 
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.hamcrest.Matchers.containsString;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -54,14 +56,25 @@ class ApiIntegrationTest {
 	void contentReturnsEveryCollection() throws Exception {
 		mvc.perform(get("/api/content"))
 				.andExpect(status().isOk())
-				.andExpect(header().string("Cache-Control", "max-age=600, public"))
-				.andExpect(jsonPath("$.units.length()").value(9))
-				.andExpect(jsonPath("$.vocab.length()").value(244))
+				.andExpect(header().string("Cache-Control", "no-cache, public"))
+				.andExpect(jsonPath("$.units.length()").value(32))
+				.andExpect(jsonPath("$.vocab.length()").value(724))
 				.andExpect(jsonPath("$.vocab[0].id").value("u1-01"))
 				.andExpect(jsonPath("$.grammar.length()").value(17))
 				.andExpect(jsonPath("$.stories.length()").value(8))
 				.andExpect(jsonPath("$.dialogues.length()").value(8))
 				.andExpect(jsonPath("$.hangul.groups").isArray());
+	}
+
+	@Test
+	void contentIsRevalidatedWithAnEtag() throws Exception {
+		String etag = mvc.perform(get("/api/content"))
+				.andExpect(status().isOk())
+				.andExpect(header().string("Cache-Control", containsString("no-cache")))
+				.andReturn().getResponse().getHeader("ETag");
+		assertThat(etag).isNotBlank();
+		mvc.perform(get("/api/content").header("If-None-Match", etag)).andExpect(status().isNotModified());
+		mvc.perform(get("/api/content").header("If-None-Match", "\"old\"")).andExpect(status().isOk());
 	}
 
 	@Test

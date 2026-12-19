@@ -3,6 +3,10 @@ package com.hanbit.content;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.UncheckedIOException;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.util.HexFormat;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -33,6 +37,7 @@ public class ContentService {
 	public static final List<String> COLLECTIONS = List.of("units", "vocab", "hangul", "grammar", "stories", "dialogues");
 
 	private final Map<String, JsonNode> collections;
+	private final String version;
 
 	public ContentService(ObjectMapper mapper) {
 		Map<String, JsonNode> loaded = new LinkedHashMap<>();
@@ -40,6 +45,24 @@ public class ContentService {
 			loaded.put(name, read(mapper, "content/" + name + ".json"));
 		}
 		this.collections = Collections.unmodifiableMap(loaded);
+		this.version = fingerprint(loaded.toString());
+	}
+
+	/**
+	 * A short fingerprint of all the content, used as the HTTP ETag: it changes exactly when a content file
+	 * changes, so browsers can keep their copy until then.
+	 */
+	public String version() {
+		return version;
+	}
+
+	private static String fingerprint(String text) {
+		try {
+			byte[] hash = MessageDigest.getInstance("SHA-256").digest(text.getBytes(StandardCharsets.UTF_8));
+			return HexFormat.of().formatHex(hash, 0, 8);
+		} catch (NoSuchAlgorithmException e) {
+			throw new IllegalStateException("SHA-256 is always available", e);
+		}
 	}
 
 	/** Every collection, keyed by name: the payload of {@code GET /api/content}. */

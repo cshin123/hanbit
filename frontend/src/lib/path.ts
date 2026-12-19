@@ -37,7 +37,10 @@ export function unitProgress(u: Unit, content: Content, p: Progress): UnitProgre
     ...content.stories.filter((x) => x.unit === u.id).map((x) => ({ type: 'story' as const, id: x.id, title: x.titleEn ?? x.title, done: !!d.stories[x.id], go: `/stories/${x.id}`, icon: '📖' }))
   ];
   const total = u.wordIds.length;
-  return { seen, mature, total, items, pct: (seen / total) * 0.6 + (items.filter((i) => i.done).length / Math.max(1, items.length)) * 0.4 };
+  // Words count for 60% and lessons for 40%; a unit with only words (the topic units) is all words.
+  const wordPct = seen / total;
+  const pct = items.length ? wordPct * 0.6 + (items.filter((i) => i.done).length / items.length) * 0.4 : wordPct;
+  return { seen, mature, total, items, pct };
 }
 
 export interface NextStep {

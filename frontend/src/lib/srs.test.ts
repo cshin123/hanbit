@@ -221,6 +221,7 @@ describe('checkMeaning', () => {
     expect(v('Korean (language)', 'korean language')).toBe('correct');
     expect(v('tea (also: car)', 'car')).toBe('correct');
     expect(v('eat (먹다)', 'to eat')).toBe('correct');
+    expect(v('to, until (particle)', 'to')).toBe('correct'); // all filler, so kept as is
   });
 
   it('forgives typos, half-credits near misses and rejects the rest', () => {
