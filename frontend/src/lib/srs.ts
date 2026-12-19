@@ -287,3 +287,50 @@ export function checkTyped(word: Pick<Word, 'ko'>, typed: string): { verdict: 'c
   if (similarity(v, ans) >= 0.75) return { verdict: 'almost', suggest: 2 };
   return { verdict: 'wrong', suggest: 1 };
 }
+
+/** Lower case, apostrophes dropped, other punctuation to spaces, and filler words removed. */
+function normMeaning(s: string): string {
+  return s
+    .toLowerCase()
+    .replace(/[’']/g, '')
+    .replace(/[^a-z0-9\s]/g, ' ')
+    .replace(/\b(to|is|are|be|a|an|the|it|its)\b/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/**
+ * The English answers accepted for a card's meaning. A meaning such as "is cool, stylish (멋있다)" or
+ * "tea (also: car)" accepts each alternative split on "/", "," or ";", with and without its English note
+ * ("korean" and "korean language"), and anything listed after "also:". Korean in the note is ignored.
+ */
+export function meaningAnswers(en: string): string[] {
+  const out = new Set<string>();
+  const add = (text: string) => text.split(/[/,;]/).forEach((part) => { const n = normMeaning(part); if (n) out.add(n); });
+  for (const m of en.matchAll(/\(also:\s*([^)]*)\)/gi)) add(m[1]);
+  const noAlso = en.replace(/\(also:[^)]*\)/gi, ' ');
+  add(noAlso.replace(/\([^)]*\)/g, ' '));
+  add(noAlso.replace(/\([^)]*[가-힣][^)]*\)/g, ' ').replace(/[()]/g, ' '));
+  return [...out];
+}
+
+/**
+ * Grades a typed English meaning on a Korean → English card. Typos are forgiven: similarity ≥ 0.8 (one
+ * slip in a six-letter word) counts as correct, and a looser match (≥ 0.6) suggests Hard. Synonyms the card doesn't list are marked
+ * wrong, so the grade is only a suggestion: the learner still picks it.
+ */
+export function checkMeaning(word: Pick<Word, 'en'>, typed: string): { verdict: 'correct' | 'almost' | 'wrong' | 'empty'; suggest: Grade } {
+  const v = normMeaning(typed || '');
+  if (!v) return { verdict: 'empty', suggest: 1 };
+  const best = Math.max(0, ...meaningAnswers(word.en).map((a) => (a === v ? 1 : similarity(a, v))));
+  if (best >= 0.8) return { verdict: 'correct', suggest: 3 };
+  if (best >= 0.6) return { verdict: 'almost', suggest: 2 };
+  return { verdict: 'wrong', suggest: 1 };
+}
+
+/** Turns a spoken attempt's best similarity (0–1) into a verdict, with the mic button's thresholds. */
+export function checkSpoken(score: number): { verdict: 'correct' | 'almost' | 'wrong'; suggest: Grade } {
+  if (score >= 0.85) return { verdict: 'correct', suggest: 3 };
+  if (score >= 0.6) return { verdict: 'almost', suggest: 2 };
+  return { verdict: 'wrong', suggest: 1 };
+}

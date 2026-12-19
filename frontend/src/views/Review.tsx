@@ -4,16 +4,19 @@
  * Three kinds of card screen:
  *  - teach:  a brand-new word is shown with its meaning first ("Got it" introduces it, "I already know
  *            this" grades it Easy)
- *  - rec:    Korean → English (or audio → English in listening mode); reveal, then grade yourself
- *  - prod:   English → Korean; type the answer and the app suggests a grade
- * Grades 1–4 schedule the card with FSRS (lib/srs.ts). Keys: Space/Enter reveal or accept, 1–4 grade, R replays audio.
+ *  - rec:    Korean → English (or audio → English in listening mode); type the meaning
+ *  - prod:   English → Korean; type the Korean, or say it when typing is turned off in Settings
+ * The answer only shows after an attempt (or "Don't know"); the app then suggests a grade, which the
+ * learner can override. Grades 1–4 schedule the card with FSRS (lib/srs.ts).
+ * Keys: Enter checks, Space/Enter accept the suggested grade, 1–4 grade, R replays audio.
  */
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { Example, MicButton, Roman, SpeakButton } from '../components/common';
 import { KoreanInput } from '../components/KoreanInput';
-import { speak } from '../lib/speech';
-import { answer, checkTyped, counts, introduce, newRemaining, nextNewCards, pickNext, preview } from '../lib/srs';
+import { canListen, listen, speak } from '../lib/speech';
+import { similarity } from '../lib/hangul';
+import { answer, checkMeaning, checkSpoken, checkTyped, counts, introduce, newRemaining, nextNewCards, pickNext, preview } from '../lib/srs';
 import { fmtInterval } from '../lib/util';
 import { useContent, useLexicon } from '../state/AppContext';
 import { store, update, useProgress } from '../state/store';
@@ -31,7 +34,10 @@ interface Session {
   lastId: string | null;
 }
 
-type Verdict = ReturnType<typeof checkTyped>['verdict'];
+/** How an attempt went: 'skipped' is "Don't know". */
+type Verdict = ReturnType<typeof checkTyped>['verdict'] | 'skipped';
+/** What the learner gave: typed text or what the microphone heard. */
+interface Attempt { kind: Verdict; typed: string; spoken?: boolean }
 
 export function Review() {
   const p = useProgress();
@@ -48,12 +54,16 @@ export function Review() {
   const [flipped, setFlipped] = useState(false);
   const [suggest, setSuggest] = useState<Grade | null>(null);
   const [typed, setTyped] = useState('');
-  const [verdict, setVerdict] = useState<{ kind: Verdict; typed: string } | null>(null);
+  const [verdict, setVerdict] = useState<Attempt | null>(null);
+  /** Shown when Check is pressed with nothing typed. */
+  const [nudge, setNudge] = useState(false);
+  const [hearing, setHearing] = useState<'idle' | 'listening' | string>('idle');
   const inputRef = useRef<HTMLInputElement>(null);
 
   const word = card ? lex.byId.get(card.wordId) : undefined;
   const isTeach = card?.state === 'new' && card.dir === 'rec';
-  const typing = card?.dir === 'prod' && p.settings.typeProduction !== false;
+  // With typing turned off, English → Korean cards are answered by voice; without a microphone API, by typing.
+  const typing = card?.dir === 'prod' && (p.settings.typeProduction !== false || !canListen);
 
   /** Picks the next card for an updated session and resets the per-card UI state. */
   const moveTo = (next: Session) => {
@@ -64,6 +74,8 @@ export function Review() {
     setSuggest(null);
     setTyped('');
     setVerdict(null);
+    setNudge(false);
+    setHearing('idle');
   };
   /** After answering a card. */
   const advance = (graded?: Grade) =>
@@ -75,6 +87,11 @@ export function Review() {
     if (card.dir === 'rec' && (p.settings.autoplay || (p.settings.listening && !isTeach))) void speak(word.ko);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- only when the card changes
   }, [card?.id, card?.reps]);
+
+  // The answer box is reused between cards and was disabled while grading, so focus it for each new card.
+  useEffect(() => {
+    if (!flipped) inputRef.current?.focus();
+  }, [card?.id, card?.reps, flipped]);
 
   const flip = useCallback(
     (suggested?: Grade) => {
@@ -92,11 +109,43 @@ export function Review() {
     advance(g);
   };
 
+  /** Checks a typed answer: Korean on English → Korean cards, English on the others. Empty input only nudges. */
   const check = (value: string) => {
-    if (flipped || !word) return;
-    const r = checkTyped(word, value);
-    setVerdict({ kind: r.verdict, typed: value });
+    if (flipped || !word || !card) return;
+    const r = card.dir === 'prod' ? checkTyped(word, value) : checkMeaning(word, value);
+    if (r.verdict === 'empty') {
+      setNudge(true);
+      inputRef.current?.focus();
+      return;
+    }
+    setVerdict({ kind: r.verdict, typed: value.trim() });
     flip(r.suggest);
+  };
+
+  const dontKnow = () => {
+    if (flipped) return;
+    setVerdict({ kind: 'skipped', typed: '' });
+    flip(1);
+  };
+
+  /** Answers an English → Korean card by voice and suggests a grade from how close it sounded. */
+  const sayIt = async () => {
+    if (flipped || !word || hearing === 'listening') return;
+    setHearing('listening');
+    try {
+      const alts = await listen();
+      const best = alts.map((a) => ({ a, score: similarity(a, word.ko) })).sort((x, y) => y.score - x.score)[0];
+      if (!best || !best.a.trim()) {
+        setHearing("Didn't catch that. Try again, or choose Don't know.");
+        return;
+      }
+      const r = checkSpoken(best.score);
+      setHearing('idle');
+      setVerdict({ kind: r.verdict, typed: best.a, spoken: true });
+      flip(r.suggest);
+    } catch (err) {
+      setHearing((err as Error).message);
+    }
   };
 
   const teachGotIt = () => {
@@ -122,7 +171,7 @@ export function Review() {
         e.preventDefault();
         if (isTeach) teachGotIt();
         else if (flipped) grade(suggest ?? 3);
-        else if (!typing) flip();
+        else inputRef.current?.focus(); // no peeking: the answer needs an attempt first
         return;
       }
       if (inField && !flipped) return;
@@ -197,6 +246,18 @@ export function Review() {
     </div>
   );
 
+  const attemptButtons = (main: ReactNode) => (
+    <>
+      <button type="button" className="btn ghost" onClick={dontKnow}>Don't know</button>
+      {main}
+    </>
+  );
+  const status = (
+    <div className="check-out" aria-live="polite">
+      {verdict ? <VerdictText v={verdict} dir={card.dir} /> : nudge && <span className="muted">Type an answer first, or choose <b>Don't know</b>.</span>}
+    </div>
+  );
+
   if (card.dir === 'rec') {
     const listening = p.settings.listening;
     return (
@@ -215,6 +276,22 @@ export function Review() {
               <Roman text={word.ko} />
             </>
           )}
+          <div className="type-area">
+            <input
+              ref={inputRef}
+              className="inp meaning-inp"
+              value={typed}
+              onChange={(e) => { setTyped(e.target.value); setNudge(false); }}
+              onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); check(typed); } }}
+              placeholder="What does it mean in English?"
+              aria-label="Meaning in English"
+              disabled={flipped}
+              autoFocus
+              autoComplete="off"
+              spellCheck={false}
+            />
+            {status}
+          </div>
           {flipped && (
             <div className="answer">
               {listening && (<><div className="fl-ko small">{word.ko}</div><Roman text={word.ko} /></>)}
@@ -225,9 +302,9 @@ export function Review() {
           )}
         </div>
         <div className="actions">
-          {grades || (
-            <button type="button" className="btn primary block" onClick={() => flip()}>
-              Show answer <kbd>Space</kbd>
+          {grades || attemptButtons(
+            <button type="button" className="btn primary grow" onClick={() => check(typed)}>
+              Check <kbd>Enter</kbd>
             </button>
           )}
         </div>
@@ -245,11 +322,15 @@ export function Review() {
         {word.exEn && <div className="muted hint">e.g. “{word.exEn}”</div>}
         {typing ? (
           <div className="type-area">
-            <KoreanInput value={typed} onChange={setTyped} onEnter={check} placeholder="Type the Korean word…" disabled={flipped} autoFocus inputRef={inputRef} />
-            <div className="check-out">{verdict && <VerdictText v={verdict.kind} typed={verdict.typed} />}</div>
+            <KoreanInput value={typed} onChange={(v) => { setTyped(v); setNudge(false); }} onEnter={check} placeholder="Type the Korean word…" disabled={flipped} autoFocus inputRef={inputRef} />
+            {status}
           </div>
         ) : (
-          <p className="muted">Say or think of the Korean, then reveal.</p>
+          <div className="type-area">
+            <p className="muted">Say it in Korean.</p>
+            {hearing === 'listening' ? <p className="muted">Listening… speak now</p> : hearing !== 'idle' && <p className="bad-text">{hearing}</p>}
+            {status}
+          </div>
         )}
         {flipped && (
           <div className="answer">
@@ -261,28 +342,33 @@ export function Review() {
       </div>
       <div className="actions">
         {grades ||
-          (typing ? (
-            <button type="button" className="btn primary block" onClick={() => check(typed)}>
-              Check <kbd>Enter</kbd>
-            </button>
-          ) : (
-            <>
-              <MicButton target={word.ko} className="big" />{' '}
-              <button type="button" className="btn primary" onClick={() => flip()}>
-                Show answer <kbd>Space</kbd>
+          attemptButtons(
+            typing ? (
+              <button type="button" className="btn primary grow" onClick={() => check(typed)}>
+                Check <kbd>Enter</kbd>
               </button>
-            </>
-          ))}
+            ) : (
+              <button type="button" className={`btn primary grow big-mic ${hearing === 'listening' ? 'listening' : ''}`} onClick={() => void sayIt()}>
+                🎤 {hearing === 'listening' ? 'Listening…' : 'Say it'}
+              </button>
+            )
+          )}
       </div>
     </>
   );
 }
 
-function VerdictText({ v, typed }: { v: Verdict; typed: string }) {
-  if (v === 'correct') return <span className="ok-text">✓ Correct!</span>;
-  if (v === 'almost') return <><span className="mid-text">Almost!</span> You typed <b>{typed}</b></>;
-  if (v === 'wrong') return <><span className="bad-text">✗</span> You typed <b>{typed}</b></>;
-  return <span className="muted">Revealed</span>;
+function VerdictText({ v, dir }: { v: Attempt; dir: Card['dir'] }) {
+  const said = v.spoken ? 'Heard' : 'You typed';
+  if (v.kind === 'skipped') return <span className="muted">Here's the answer. It will come back soon.</span>;
+  if (v.kind === 'correct') return <span className="ok-text">✓ Correct!</span>;
+  if (v.kind === 'almost') return <><span className="mid-text">Almost!</span> {said} <b>{v.typed}</b></>;
+  return (
+    <>
+      <span className="bad-text">✗</span> {said} <b>{v.typed}</b>
+      {dir === 'rec' && <span className="muted"> · if you meant the same thing, grade it Good.</span>}
+    </>
+  );
 }
 
 /** End of session: summary, next learning card time, and "Learn 5 more". */

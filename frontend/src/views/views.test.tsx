@@ -42,20 +42,40 @@ describe('Study', () => {
     expect(store.progress.cards['u1-01:prod'].state).toBe('new');
   });
 
-  it('reveals a due card with Space and grades it with a number key', async () => {
+  const dueRec = () => {
     const now = Date.now();
     store.update((p) => {
       p.settings.newPerDay = 0;
       p.cards['u1-03:rec'] = { id: 'u1-03:rec', wordId: 'u1-03', dir: 'rec', state: 'review', step: 0, s: 5, d: 5, due: now - 1000, reps: 2, lapses: 0, last: now - 5 * 86400000, created: 0, ivl: 5 };
     });
+  };
+
+  it('needs a typed meaning before showing a Korean → English answer', async () => {
+    dueRec();
     renderScreen(<Review />, { url: '/review', path: '/review' });
     expect(screen.getByText('KOREAN → ENGLISH')).toBeInTheDocument();
-    expect(screen.queryByText('school')).not.toBeInTheDocument();
+    // Space no longer peeks, and Check with nothing typed only nudges.
     await userEvent.keyboard(' ');
+    await userEvent.click(screen.getByRole('button', { name: /Check/ }));
+    expect(screen.queryByText('school')).not.toBeInTheDocument();
+    expect(screen.getByText(/Type an answer first/)).toBeInTheDocument();
+
+    // A typo still counts as correct and suggests Good; a number key grades.
+    await userEvent.type(screen.getByLabelText('Meaning in English'), 'schol{Enter}');
     expect(screen.getByText('school')).toBeInTheDocument();
+    expect(screen.getByText('✓ Correct!')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Good/ })).toHaveClass('suggest');
     await userEvent.keyboard('3');
     expect(store.progress.cards['u1-03:rec'].ivl).toBeGreaterThan(5);
     expect(screen.getByText('수고했어요! Great work!')).toBeInTheDocument();
+  });
+
+  it('"Don\'t know" shows the answer and suggests Again', async () => {
+    dueRec();
+    renderScreen(<Review />, { url: '/review', path: '/review' });
+    await userEvent.click(screen.getByRole('button', { name: "Don't know" }));
+    expect(screen.getByText('school')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Again/ })).toHaveClass('suggest');
   });
 
   it('typed English → Korean answers suggest a grade', async () => {

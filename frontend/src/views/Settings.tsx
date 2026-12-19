@@ -88,7 +88,7 @@ export function Settings() {
           <label htmlFor="dailyGoal">Daily XP goal</label>
           <input id="dailyGoal" type="number" min={10} max={500} step={10} className="inp short" value={s.dailyGoal} onChange={(e) => set('dailyGoal', Number(e.target.value))} />
         </div>
-        <Check label="Type answers on English → Korean cards" hint="Typing is harder but builds much stronger recall." checked={s.typeProduction !== false} onChange={(v) => set('typeProduction', v)} />
+        <Check label="Type answers on English → Korean cards" hint="Typing builds the strongest recall. Turned off, you say the answer into the microphone instead." checked={s.typeProduction !== false} onChange={(v) => set('typeProduction', v)} />
         <Check label="Listening mode for Korean → English cards" hint="Hear the word instead of reading it — great for training your ear." checked={s.listening} onChange={(v) => set('listening', v)} />
         <Check label="Show romanization" hint="Helpful at the very start, but switch it off once you can read Hangul." checked={s.romanization} onChange={(v) => set('romanization', v)} />
       </div>

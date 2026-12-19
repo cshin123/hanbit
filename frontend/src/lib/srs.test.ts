@@ -1,7 +1,7 @@
 import { defaultProgress } from '../state/progress';
 import type { Card } from '../types';
 import { buildLexicon } from './words';
-import { DAY, MIN, answer, checkTyped, counts, dueCards, forecast, introduce, newCard, newRemaining, nextNewCards, pickNext, preview, schedule, stats, status } from './srs';
+import { DAY, MIN, answer, checkMeaning, checkSpoken, checkTyped, counts, dueCards, forecast, introduce, newCard, newRemaining, nextNewCards, pickNext, preview, schedule, stats, status } from './srs';
 import { today } from './util';
 import { content } from '../test/fixtures';
 
@@ -207,5 +207,35 @@ describe('checkTyped', () => {
     ['', 'empty', 1]
   ] as const)('%j → %s', (typed, verdict, suggest) => {
     expect(checkTyped(word, typed)).toEqual({ verdict, suggest });
+  });
+});
+
+describe('checkMeaning', () => {
+  const v = (en: string, typed: string) => checkMeaning({ en }, typed).verdict;
+
+  it('accepts any listed alternative, with or without its note', () => {
+    expect(v('hello (polite)', 'Hello')).toBe('correct');
+    expect(v('is cool, stylish (멋있다)', 'stylish')).toBe('correct');
+    expect(v('is cool, stylish (멋있다)', 'is cool')).toBe('correct');
+    expect(v("it's okay / I'm fine", 'im fine')).toBe('correct');
+    expect(v('Korean (language)', 'korean language')).toBe('correct');
+    expect(v('tea (also: car)', 'car')).toBe('correct');
+    expect(v('eat (먹다)', 'to eat')).toBe('correct');
+  });
+
+  it('forgives typos, half-credits near misses and rejects the rest', () => {
+    expect(v('restaurant', 'resturant')).toBe('correct');
+    expect(v('chopsticks', 'chopstick s')).toBe('correct');
+    expect(v('pharmacy', 'pharma')).toBe('almost');
+    expect(v('school', 'hospital')).toBe('wrong');
+    expect(checkMeaning({ en: 'school' }, '  ').verdict).toBe('empty');
+  });
+
+  it('suggests a grade from the verdict', () => {
+    expect(checkMeaning({ en: 'school' }, 'school').suggest).toBe(3);
+    expect(checkMeaning({ en: 'school' }, 'bank').suggest).toBe(1);
+    expect(checkSpoken(0.9).suggest).toBe(3);
+    expect(checkSpoken(0.7).suggest).toBe(2);
+    expect(checkSpoken(0.3).suggest).toBe(1);
   });
 });
