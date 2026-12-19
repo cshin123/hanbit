@@ -16,7 +16,9 @@
   --muted: #6b6253;
   --line: #e2d6bf;
   --soft: #efe5d1;
-  --edge: #1d1b16;
+  --edge: #1d1b16;     /* offset shadows */
+  --outline: #1d1b16;  /* borders */
+  --marker: var(--yellow);
 
   --red: #d4371f; --red-soft: #ffd9cf;
   --teal: #0f8f6e; --teal-soft: #c9f0dc;
@@ -48,7 +50,11 @@
   --muted: #a89e8a;
   --line: #3a362c;
   --soft: #2b2820;
-  --edge: #000;
+  /* Black shadows vanish on a near-black page, so in the dark the print is "inverted":
+     warm grey outlines with a slightly darker grey offset shadow. */
+  --edge: #3b372c;
+  --outline: #5a5444;
+  --marker: rgba(232, 194, 52, .32);
   --red: #ff6a4d; --red-soft: #4a2018;
   --teal: #3fd3a4; --teal-soft: #173a2e;
   --blue: #8c9bff; --blue-soft: #232a55;
@@ -56,12 +62,9 @@
   --gold: #ffcf4a; --gold-soft: #3d3214;
   --orange: #ff9a4d; --orange-soft: #42291a;
   --yellow: #e8c234;
-  --pop: 3px 3px 0 #000;
-  --pop-lg: 5px 5px 0 #000;
+  --pop: 3px 3px 0 var(--edge);
+  --pop-lg: 5px 5px 0 var(--edge);
 }
-/* In dark mode outlines are light, so cards still read as cut-out shapes. */
-[data-theme="dark"] { --outline: #4a463b; }
-:root { --outline: var(--edge); }
 
 /* ── Base ── */
 body {
@@ -78,7 +81,7 @@ h2 { font-size: 26px; }
 /* Marker swipe under page titles. */
 main > h1:first-child, .view-home h2, main > h1 {
   display: inline;
-  background: linear-gradient(transparent 62%, var(--yellow) 62%, var(--yellow) 90%, transparent 90%);
+  background: linear-gradient(transparent 62%, var(--marker) 62%, var(--marker) 90%, transparent 90%);
   box-decoration-break: clone; -webkit-box-decoration-break: clone;
   padding: 0 4px;
 }
@@ -131,11 +134,13 @@ main { padding-top: 34px; }
 .btn.danger:not(.ghost) { border-color: var(--outline); }
 .link { color: var(--blue); font-weight: 600; text-decoration-thickness: 2px; text-underline-offset: 3px; }
 
-.inp, select, textarea, .kfield {
+.inp, select, textarea, .kfield, input.search {
+  font: 15px var(--font); padding: 9px 12px; color: var(--ink);
   border: 2px solid var(--outline); border-radius: 12px; background: var(--paper);
   box-shadow: inset 2px 2px 0 rgba(0, 0, 0, .06);
 }
-.inp:focus, select:focus, textarea:focus, .kfield:focus { outline: none; box-shadow: 3px 3px 0 var(--blue); }
+input[type=range] { accent-color: var(--red); }
+.inp:focus, select:focus, textarea:focus, .kfield:focus, input.search:focus { outline: none; box-shadow: 3px 3px 0 var(--blue); }
 
 .chip { border: 1.5px solid var(--outline); font-weight: 600; background: var(--paper); transition: transform .1s, background .1s; }
 .chip:hover { background: var(--yellow); color: #1d1b16; border-color: var(--outline); transform: rotate(-1.5deg); }
@@ -201,7 +206,7 @@ main { padding-top: 34px; }
 [data-theme="dark"] .hm.l1 { background: #4a2018; } [data-theme="dark"] .hm.l2 { background: #8a3424; }
 .unit-card { border-radius: 18px; transition: transform .12s; }
 .unit-card:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--edge); }
-.unit-card.done { box-shadow: 3px 3px 0 var(--green); }
+.unit-card.done { border-color: var(--outline); box-shadow: 3px 3px 0 var(--green); }
 .u-icon { background: var(--yellow); border: 2px solid var(--outline); border-radius: 14px; transform: rotate(-4deg); }
 .u-title b { font-family: var(--font-display); font-size: 18px; }
 
@@ -230,7 +235,8 @@ main { padding-top: 34px; }
 
 /* ── Hangul, grammar, quizzes ── */
 .letter { border-radius: 14px; }
-.letter:hover { border-color: var(--outline); background: var(--yellow); transform: rotate(-3deg); }
+.letter:hover { border-color: var(--outline); background: var(--yellow); color: #1d1b16; transform: rotate(-3deg); }
+.letter:hover .lx { color: #4a4436; } .letter:hover .lr { color: #b3261e; }
 .lr { color: var(--red); }
 .bk { border: 2px solid var(--outline); }
 .bk.on { background: var(--red); border-color: var(--outline); }
@@ -296,6 +302,12 @@ main { padding-top: 34px; }
 [data-theme="dark"] .btn.primary, [data-theme="dark"] .btn.danger:not(.ghost), [data-theme="dark"] .ktoggle.on,
 [data-theme="dark"] .bk.on, [data-theme="dark"] .badge-n { color: #1d1b16; }
 [data-theme="dark"] .msg.me .bubble { background: #3047f0; }
+/* Big yellow tiles glare in the dark; icon tiles and banners use deeper shades there. */
+[data-theme="dark"] .u-icon, [data-theme="dark"] .ts-icon { background: var(--gold-soft); }
+[data-theme="dark"] .today-step.done .ts-icon { background: var(--green-soft); }
+[data-theme="dark"] .ai-banner { background: #d9739a; }
+[data-theme="dark"] .hero::after { opacity: .14; }
+[data-theme="dark"] .ring-bg { stroke: var(--soft); }
 
 /* ── Motion: keep it, but respect people who turn it off ── */
 @media (prefers-reduced-motion: reduce) {
