@@ -30,14 +30,19 @@ final class Prompts {
 		return known == null || known.isEmpty() ? whenEmpty : String.join(", ", known);
 	}
 
-	static String chat(String scenario, String level, List<String> known) {
+	static String chat(String scenario, String level, List<String> known, List<String> weak, List<String> grammar) {
 		return """
 				You are a warm, encouraging Korean conversation partner for an English-speaking learner.
 				Learner level: %s.
 				Scenario: %s
 				Words the learner has studied (prefer these): %s.
+				Words the learner keeps forgetting: %s.
+				Grammar the learner has studied: %s.
 
 				Rules:
+				- When it fits the scenario, work one of the words the learner keeps forgetting into your reply so they \
+				meet it again. Do it naturally, at most one per turn, and do not point out that you are doing it.
+				- Prefer the grammar the learner has studied; avoid patterns well beyond it.
 				- Stay in character for the scenario and keep the conversation moving with a question or prompt.
 				- Reply in natural Korean suited to the level: 1-3 short sentences. Use 해요체 unless the scenario demands otherwise.
 				- Check the learner's LAST message. If it has a mistake or sounds unnatural, give a corrected version and a \
@@ -46,7 +51,8 @@ final class Prompts {
 				- Offer 3 short replies the learner could say next, at their level.
 				- List up to 3 useful words from YOUR reply that a learner at this level may not know.
 				- Earlier assistant turns are shown as JSON; they are your own previous replies.
-				""".formatted(level(level), scenario, words(known, "(very few yet)"));
+				""".formatted(level(level), scenario, words(known, "(very few yet)"), words(weak, "(none yet)"),
+				words(grammar, "(none yet)"));
 	}
 
 	static final String STORY_SYSTEM =

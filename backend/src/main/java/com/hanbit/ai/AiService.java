@@ -67,7 +67,8 @@ public class AiService {
 		// With no history the partner opens the conversation; the API needs a user turn to answer.
 		List<ChatTurn> messages = history.isEmpty() ? List.of(new ChatTurn("user", Prompts.OPENING)) : history;
 
-		ChatOutput out = gateway.structured(Prompts.chat(request.scenario(), request.level(), request.knownWords()),
+		ChatOutput out = gateway.structured(Prompts.chat(request.scenario(), request.level(), request.knownWords(),
+				request.weakWords(), request.grammar()),
 				messages, ChatOutput.class, Effort.LOW, 8000);
 
 		Correction correction = out.correction() != null && out.correction().needed()

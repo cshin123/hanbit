@@ -55,7 +55,7 @@ export const api = {
   putProgress: (data: unknown, baseRevision: number) => request<ProgressDocument>('PUT', '/api/progress', { data, baseRevision }),
 
   aiStatus: () => request<AiStatus>('GET', '/api/ai/status'),
-  aiChat: (body: { scenario: string; level: string; history: ChatTurn[]; knownWords: string[] }) => request<ChatReply>('POST', '/api/ai/chat', body),
+  aiChat: (body: { scenario: string; level: string; history: ChatTurn[]; knownWords: string[]; weakWords: string[]; grammar: string[] }) => request<ChatReply>('POST', '/api/ai/chat', body),
   aiStory: (body: { level: string; topic: string; knownWords: string[] }) => request<Story>('POST', '/api/ai/story', body),
   aiExplain: (sentence: string, focus?: string) => request<{ text: string }>('POST', '/api/ai/explain', { sentence, focus }),
   aiExamples: (title: string, pattern: string) => request<{ examples: [string, string][] }>('POST', '/api/ai/examples', { title, pattern })

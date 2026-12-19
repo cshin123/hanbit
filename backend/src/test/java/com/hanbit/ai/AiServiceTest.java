@@ -80,7 +80,7 @@ class AiServiceTest {
 	void everyFeatureFailsFastWhenSwitchedOff() {
 		AiService off = new AiService(gateway, new AiProperties("m", false), credentials, clock);
 
-		assertThatThrownBy(() -> off.chat(new ChatRequest("cafe", "beginner", List.of(), List.of())))
+		assertThatThrownBy(() -> off.chat(new ChatRequest("cafe", "beginner", List.of(), List.of(), null, null)))
 				.isInstanceOf(AiUnavailableException.class);
 		assertThatThrownBy(() -> off.story(new StoryRequest("beginner", null, List.of())))
 				.isInstanceOf(AiUnavailableException.class);
@@ -95,7 +95,7 @@ class AiServiceTest {
 		when(gateway.structured(anyString(), any(), eq(ChatOutput.class), any(), anyLong()))
 				.thenReturn(chatOutput(new CorrectionOutput(false, "", "")));
 
-		service.chat(new ChatRequest("You are a barista.", "beginner", List.of(), List.of("커피")));
+		service.chat(new ChatRequest("You are a barista.", "beginner", List.of(), List.of("커피"), null, null));
 
 		ArgumentCaptor<List<ChatTurn>> messages = ArgumentCaptor.forClass(List.class);
 		ArgumentCaptor<String> system = ArgumentCaptor.forClass(String.class);
@@ -105,11 +105,37 @@ class AiServiceTest {
 	}
 
 	@Test
+	void promptIncludesWeakWordsAndStudiedGrammar() {
+		when(gateway.structured(anyString(), any(), eq(ChatOutput.class), any(), anyLong()))
+				.thenReturn(chatOutput(new CorrectionOutput(false, "", "")));
+
+		service.chat(new ChatRequest("s", "beginner", List.of(), List.of(), List.of("우유 (milk)"),
+				List.of("-고 싶어요 (want to)")));
+
+		ArgumentCaptor<String> system = ArgumentCaptor.forClass(String.class);
+		verify(gateway).structured(system.capture(), any(), eq(ChatOutput.class), any(), anyLong());
+		assertThat(system.getValue()).contains("keeps forgetting: 우유 (milk).")
+				.contains("Grammar the learner has studied: -고 싶어요 (want to).");
+	}
+
+	@Test
+	void missingLearnerContextIsSaidPlainly() {
+		when(gateway.structured(anyString(), any(), eq(ChatOutput.class), any(), anyLong()))
+				.thenReturn(chatOutput(new CorrectionOutput(false, "", "")));
+
+		service.chat(new ChatRequest("s", "beginner", List.of(), null, null, null));
+
+		ArgumentCaptor<String> system = ArgumentCaptor.forClass(String.class);
+		verify(gateway).structured(system.capture(), any(), eq(ChatOutput.class), any(), anyLong());
+		assertThat(system.getValue()).contains("keeps forgetting: (none yet).");
+	}
+
+	@Test
 	void correctionIsNullWhenNotNeededAndListsAreCapped() {
 		when(gateway.structured(anyString(), any(), eq(ChatOutput.class), any(), anyLong()))
 				.thenReturn(chatOutput(new CorrectionOutput(false, "", "")));
 
-		ChatReply reply = service.chat(new ChatRequest("s", "beginner", List.of(new ChatTurn("user", "안녕")), null));
+		ChatReply reply = service.chat(new ChatRequest("s", "beginner", List.of(new ChatTurn("user", "안녕")), null, null, null));
 
 		assertThat(reply.reply()).isEqualTo("안녕하세요!");
 		assertThat(reply.reply_en()).isEqualTo("Hello!");
@@ -123,7 +149,7 @@ class AiServiceTest {
 		when(gateway.structured(anyString(), any(), eq(ChatOutput.class), any(), anyLong()))
 				.thenReturn(chatOutput(new CorrectionOutput(true, "커피 한 잔 주세요.", "Drinks are counted with 잔.")));
 
-		ChatReply reply = service.chat(new ChatRequest("s", "beginner", List.of(new ChatTurn("user", "커피 한 개 주세요")), null));
+		ChatReply reply = service.chat(new ChatRequest("s", "beginner", List.of(new ChatTurn("user", "커피 한 개 주세요")), null, null, null));
 
 		assertThat(reply.correction()).isNotNull();
 		assertThat(reply.correction().corrected()).isEqualTo("커피 한 잔 주세요.");
@@ -133,7 +159,7 @@ class AiServiceTest {
 	void historyMustEndWithTheLearner() {
 		List<ChatTurn> history = List.of(new ChatTurn("user", "hi"), new ChatTurn("assistant", "{}"));
 
-		assertThatThrownBy(() -> service.chat(new ChatRequest("s", "beginner", history, null)))
+		assertThatThrownBy(() -> service.chat(new ChatRequest("s", "beginner", history, null, null, null)))
 				.isInstanceOf(IllegalArgumentException.class);
 		verifyNoInteractions(gateway);
 	}

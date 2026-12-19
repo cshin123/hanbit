@@ -52,7 +52,8 @@ public final class AiDtos {
 	 * @param knownWords words the learner has studied, so the partner can prefer them
 	 */
 	public record ChatRequest(@NotBlank @Size(max = 2000) String scenario, String level,
-			@Valid @Size(max = 60) List<ChatTurn> history, @Size(max = 300) List<String> knownWords) {
+			@Valid @Size(max = 60) List<ChatTurn> history, @Size(max = 300) List<String> knownWords,
+			@Size(max = 30) List<@Size(max = 200) String> weakWords, @Size(max = 60) List<@Size(max = 200) String> grammar) {
 	}
 
 	/** {@code POST /api/ai/story}. */

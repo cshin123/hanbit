@@ -15,8 +15,9 @@ import { useTokenGloss } from '../components/Gloss';
 import { KoreanInput } from '../components/KoreanInput';
 import { hasHangul } from '../lib/hangul';
 import { speak } from '../lib/speech';
-import { addCustomWord, ensureStudyCard, knownWords } from '../lib/words';
-import { useAi, useLexicon } from '../state/AppContext';
+import { chatContext } from '../lib/aiContext';
+import { addCustomWord, ensureStudyCard } from '../lib/words';
+import { useAi, useContent, useLexicon } from '../state/AppContext';
 import { addXP } from '../state/progress';
 import { store, update, useProgress } from '../state/store';
 import type { ChatReply, ChatTurn, Level } from '../types';
@@ -132,6 +133,7 @@ function Setup({ onStart }: { onStart: (s: Session) => void }) {
 function Chat({ session, setSession }: { session: Session; setSession: (s: Session | null) => void }) {
   const p = useProgress();
   const lex = useLexicon();
+  const content = useContent();
   const hints = p.settings.aiHints !== false;
   const [text, setText] = useState('');
   const [pending, setPending] = useState(false);
@@ -143,7 +145,7 @@ function Chat({ session, setSession }: { session: Session; setSession: (s: Sessi
     setPending(true);
     let next: Session;
     try {
-      const r = await api.aiChat({ scenario: base.prompt, level: base.level, history: base.history, knownWords: knownWords(store.progress, lex, 120) });
+      const r = await api.aiChat({ scenario: base.prompt, level: base.level, history: base.history, ...chatContext(store.progress, lex, content.grammar) });
       const opening: ChatTurn[] = [{ role: 'user', content: OPENING }];
       const history: ChatTurn[] = [
         ...(base.history.length ? base.history : opening),
