@@ -13,7 +13,7 @@ import { MicButton, SpeakButton, Tokens } from '../components/common';
 import { useTokenGloss } from '../components/Gloss';
 import { KoreanInput } from '../components/KoreanInput';
 import { similarity } from '../lib/hangul';
-import { canListen, listen, speak } from '../lib/speech';
+import { canListen, isListenCancelled, listen, speak } from '../lib/speech';
 import { addCustomWord, ensureStudyCard } from '../lib/words';
 import { useContent, useLexicon } from '../state/AppContext';
 import { addXP, finishLesson } from '../state/progress';
@@ -243,7 +243,9 @@ function ReplyArea({ choices, mode, hints, onChoose }: { choices: DialogueChoice
   }
 
   const speakReply = async () => {
+    if (listening) return; // a second tap would only interrupt the first
     setListening(true);
+    setFeedback(null);
     try {
       const alts = await listen();
       const { best, score } = matchBest(alts, choices);
@@ -255,7 +257,7 @@ function ReplyArea({ choices, mode, hints, onChoose }: { choices: DialogueChoice
         <>Heard “<b>{alts[0]}</b>” — {best && score > 0.4 ? (<>closest is <span className="ko">{best.ko}</span> <SpeakButton text={best.ko} />. Try again!</>) : 'try again.'}</>
       );
     } catch (err) {
-      setFeedback(<span className="bad-text">{(err as Error).message}</span>);
+      if (!isListenCancelled(err)) setFeedback(<span className="bad-text">{(err as Error).message}</span>);
     }
     setListening(false);
   };

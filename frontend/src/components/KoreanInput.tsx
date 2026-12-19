@@ -11,7 +11,7 @@
  */
 import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type RefObject } from 'react';
 import { KEYMAP, backspaceKey, hasHangul, insertKey, type Edit } from '../lib/hangul';
-import { canListen, listen } from '../lib/speech';
+import { canListen, isListenCancelled, listen } from '../lib/speech';
 import { update, useProgress } from '../state/store';
 import { useToast } from './Toasts';
 
@@ -128,7 +128,7 @@ export function KoreanInput({ value, onChange, onEnter, onVoice, placeholder = '
       onChange(alts[0] || '');
       onVoice?.(alts);
     } catch (err) {
-      toast((err as Error).message, 'bad');
+      if (!isListenCancelled(err)) toast((err as Error).message, 'bad');
     }
     setListening(false);
   };

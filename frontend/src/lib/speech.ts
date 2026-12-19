@@ -15,6 +15,7 @@ type RecognitionCtor = new () => {
   onerror: ((e: { error: string }) => void) | null;
   onend: (() => void) | null;
   start(): void;
+  abort(): void;
 };
 
 const w = typeof window !== 'undefined' ? (window as unknown as Record<string, unknown>) : {};
@@ -88,29 +89,93 @@ export function stopSpeaking(): void {
   if (canSpeak) speechSynthesis.cancel();
 }
 
+/** Thrown by `listen` when a newer `listen` call took over the microphone. Callers show nothing for it. */
+export class ListenCancelled extends Error {
+  constructor() {
+    super('Listening was replaced by a newer request.');
+    this.name = 'ListenCancelled';
+  }
+}
+
+/** True for the error a superseded `listen` call rejects with. */
+export function isListenCancelled(err: unknown): boolean {
+  return err instanceof ListenCancelled;
+}
+
+/** Learner-facing text for a recognition error code. */
+function listenMessage(code: string): string {
+  switch (code) {
+    case 'not-allowed':
+    case 'service-not-allowed':
+      return 'Microphone permission denied.';
+    case 'no-speech':
+      return 'No speech heard — try again.';
+    case 'audio-capture':
+      return 'No microphone found. Check that one is connected.';
+    case 'network':
+      return 'Speech recognition needs an internet connection. Try again.';
+    case 'aborted':
+      return 'Listening was interrupted — tap the mic and try again.';
+    default:
+      return 'Speech recognition failed (' + code + '). Try again.';
+  }
+}
+
+/** The recognition in progress, so a new `listen` call can stop it instead of colliding with it. */
+let current: { cancel: () => void } | null = null;
+
 /**
  * Listens for one Korean utterance and resolves with up to 5 alternative transcripts, best first.
- * Rejects with a message suitable for showing to the learner.
+ * Rejects with a message suitable for showing to the learner, or with `ListenCancelled` when a newer
+ * call takes over (show nothing then).
+ *
+ * Chrome reports "aborted" when recognition collides with something else using audio: another
+ * recognition, or text-to-speech that is still playing (Talk reads each line aloud). So any speech is
+ * stopped first, only one recognition runs at a time, and an unexplained abort is retried once.
  */
 export function listen(): Promise<string[]> {
   return new Promise((resolve, reject) => {
     if (!Recognition) return reject(new Error('Speech recognition is not supported in this browser. Use Chrome or Edge.'));
-    const r = new Recognition();
-    r.lang = 'ko-KR';
-    r.interimResults = false;
-    r.maxAlternatives = 5;
-    let done = false;
-    r.onresult = (e) => {
-      done = true;
-      resolve(Array.from(e.results[0], (alt) => alt.transcript));
+    current?.cancel();
+    stopSpeaking();
+    let settled = false;
+    let retried = false;
+    let r: InstanceType<RecognitionCtor>;
+    const finish = (fn: () => void) => {
+      if (settled) return;
+      settled = true;
+      if (current === me) current = null;
+      fn();
     };
-    r.onerror = (e) => {
-      done = true;
-      reject(new Error(e.error === 'not-allowed' ? 'Microphone permission denied.' : e.error === 'no-speech' ? 'No speech heard — try again.' : 'Speech error: ' + e.error));
+    const me = {
+      cancel: () => {
+        finish(() => reject(new ListenCancelled()));
+        try { r.abort(); } catch { /* already stopped */ }
+      }
     };
-    r.onend = () => {
-      if (!done) reject(new Error('No speech heard — try again.'));
+    current = me;
+    const start = () => {
+      r = new Recognition();
+      r.lang = 'ko-KR';
+      r.interimResults = false;
+      r.maxAlternatives = 5;
+      let errored = false;
+      r.onresult = (e) => finish(() => resolve(Array.from(e.results[0], (alt) => alt.transcript)));
+      r.onerror = (e) => {
+        errored = true;
+        if (settled) return;
+        if (e.error === 'aborted' && !retried) {
+          retried = true;
+          setTimeout(() => { if (!settled) start(); }, 250);
+          return;
+        }
+        finish(() => reject(new Error(listenMessage(e.error))));
+      };
+      r.onend = () => {
+        if (!errored) finish(() => reject(new Error(listenMessage('no-speech'))));
+      };
+      r.start();
     };
-    r.start();
+    start();
   });
 }

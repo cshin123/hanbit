@@ -14,7 +14,7 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom';
 import { Example, MicButton, Roman, SpeakButton } from '../components/common';
 import { KoreanInput } from '../components/KoreanInput';
-import { canListen, listen, speak } from '../lib/speech';
+import { canListen, isListenCancelled, listen, speak } from '../lib/speech';
 import { similarity } from '../lib/hangul';
 import { answer, checkMeaning, checkSpoken, checkTyped, counts, introduce, newRemaining, nextNewCards, pickNext, preview } from '../lib/srs';
 import { fmtInterval } from '../lib/util';
@@ -144,7 +144,7 @@ export function Review() {
       setVerdict({ kind: r.verdict, typed: best.a, spoken: true });
       flip(r.suggest);
     } catch (err) {
-      setHearing((err as Error).message);
+      setHearing(isListenCancelled(err) ? 'idle' : (err as Error).message);
     }
   };
 

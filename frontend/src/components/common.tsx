@@ -2,7 +2,7 @@
  * Small presentational building blocks used across screens.
  */
 import { useEffect, useState, type ReactNode } from 'react';
-import { canListen, listen, speak } from '../lib/speech';
+import { canListen, isListenCancelled, listen, speak } from '../lib/speech';
 import { romanize, similarity } from '../lib/hangul';
 import { clamp, stripPunct } from '../lib/util';
 import { hasHangul } from '../lib/hangul';
@@ -62,6 +62,7 @@ export function MicButton({ target, className = '' }: { target: string; classNam
         )
       });
     } catch (err) {
+      if (isListenCancelled(err)) return setState({ listening: false, result: null });
       setState({ listening: false, result: <span className="bad-text">{(err as Error).message}</span> });
     }
   };
